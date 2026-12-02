@@ -36,8 +36,12 @@ def main():
         figures = project / 'figures'
         figures.mkdir(exist_ok=True)
         for source in (MANUSCRIPT / 'figures').glob('*.pdf'):
-            shutil.copy2(source, figures / source.name)
-        shutil.copy2(MANUSCRIPT / 'figures' / 'probe_architecture.svg', figures / 'probe_architecture.svg')
+            if source.name != 'probe_architecture.pdf':
+                shutil.copy2(source, figures / source.name)
+        figure_source = project / 'figure_source'
+        figure_source.mkdir(exist_ok=True)
+        shutil.copy2(ROOT / 'scripts' / 'draw_probe_pipeline.py', figure_source)
+        shutil.copytree(MANUSCRIPT / 'figures' / 'pipeline_icons', figure_source / 'pipeline_icons', dirs_exist_ok=True)
         if journal == 'Digital_Discovery':
             shutil.copy2(MANUSCRIPT / 'rsc_review.sty', project / 'rsc_review.sty')
             reference = project / 'template_reference'
@@ -58,7 +62,9 @@ def main():
             '补充材料直接编辑 supporting_information_body.tex。\n'
             '编译补充材料时，把主文件改为 supplement.tex。\n'
             '参考文献编辑 references.bib，图片位于 figures/。\n'
-            '项目包含全部正文、矢量图和参考文献源文件，可直接在 Project 或 Overleaf 修改。\n'
+            '项目包含正文、PDF 插图和参考文献源文件，可直接在 Project 或 Overleaf 修改。\n'
+            '架构图的布局和原始图标位于 figure_source/。安装 Matplotlib 和 Pillow 后，\n'
+            '运行 python figure_source/draw_probe_pipeline.py --assets figure_source/pipeline_icons --output figures 重建架构图。\n'
             '本地编译使用 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX，或 latexmk -xelatex main.tex。\n'
             '使用标准 TeX Live 环境，其中包括 achemso、rsc 文献样式和所用字体。\n'
             '随包的 bbl 是已生成的参考文献排版文件，更新引用后请重新运行 BibTeX。\n',

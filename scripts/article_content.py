@@ -151,11 +151,11 @@ def content():
       'candidate orientations. A virtual fluoride probe sits at a fixed radius along each candidate. The radius is '
       '1.22 times the sum of the acceptor and fluoride covalent radii. A probe therefore samples the ligand atoms '
       'that would surround fluoride on that side of the acceptor.')
-    fig('probe_architecture', 'Architecture of the virtual fluoride probe model. A graph encoder describes the free acid, '
-        'and the probe module gathers the atom features around each candidate direction. The weighted probe features '
-        'supply a correction to the molecular FIA estimate. An aligned adduct supplies a direction target during training. '
-        'At inference the model returns one FIA estimate and the highest-weight physical candidate. The schematic shows '
-        'example probe locations around the acceptor.')
+    fig('fluoride_probe_pipeline', 'Architecture of the virtual fluoride probe model. '
+        'ViSNet encodes the free acid and predicts a base FIA. The probe module places candidates around the accepting '
+        'atom and scores them from local features. The weighted probe features correct FIA, and the highest-weight '
+        'physical probe gives the predicted direction. During training, an aligned fluoride adduct supplies the reference '
+        'direction.')
     p('A ViSNet encoder gives every atom scalar and vector features. [20] For each probe, we collect the scalar '
       'features in smooth shells around the virtual fluoride and project the acceptor vectors along the probe direction. '
       'A small network scores the resulting contexts. Their normalized weights determine how much each context '

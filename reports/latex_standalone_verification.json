@@ -30,6 +30,6 @@
       "overfull_boxes": 0
     }
   },
-  "includes_editable_architecture_svg": true,
-  "architecture_svg_sha256": "6a20ce36f846581d2a8c76d3e01528c82028bdd10bb09199700abb2fc7628331"
+  "includes_generated_pipeline_icons": true,
+  "pipeline_pdf_sha256": "8c2759e5f3f8dae9896df54666f5da1c357570384d7ddeb038007679964fd004"
 }

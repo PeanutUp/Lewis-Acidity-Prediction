@@ -60,8 +60,8 @@
     ],
     [
       "figure",
-      "probe_architecture",
-      "Figure 1. Architecture of the virtual fluoride probe model. A graph encoder describes the free acid, and the probe module gathers the atom features around each candidate direction. The weighted probe features supply a correction to the molecular FIA estimate. An aligned adduct supplies a direction target during training. At inference the model returns one FIA estimate and the highest-weight physical candidate. The schematic shows example probe locations around the acceptor."
+      "fluoride_probe_pipeline",
+      "Figure 1. Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. The probe module places candidates around the accepting atom and scores them from local features. The weighted probe features correct FIA, and the highest-weight physical probe gives the predicted direction. During training, an aligned fluoride adduct supplies the reference direction."
     ],
     [
       "p",

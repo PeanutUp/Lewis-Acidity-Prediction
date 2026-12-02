@@ -6,7 +6,7 @@ network read the space around the binding site. During training, optimized
 fluoride adducts provide reference coordination directions. At inference, the
 network takes the free acid and its accepting atom.
 
-![Overview of the adduct-guided virtual fluoride model](manuscript/figures/probe_architecture.png)
+![Overview of the adduct-guided virtual fluoride model](manuscript/figures/fluoride_probe_pipeline.png)
 
 The PBEh-3c ensemble has a mean absolute error of **9.85 kJ/mol** on the FIA49k
 main test set (6,732 molecules) and **14.06 kJ/mol** across the five additional
@@ -89,7 +89,7 @@ P(III) comparison.
 | [`examples/`](examples/) | Sample free-acid geometries |
 | [`reports/`](reports/) | Evaluation results and experiment records |
 | [`scripts/`](scripts/) | Artifact restoration, analyses, and figure and manuscript builds |
-| [`manuscript/`](manuscript/) | Article and supplement in LaTeX, vector figures, and compiled PDFs |
+| [`manuscript/`](manuscript/) | Article and supplement in LaTeX, publication figures, and compiled PDFs |
 | [`tests/`](tests/) | Scientific and software regression checks |
 | [`legacy/`](legacy/) | Historical experiments and upstream code |
 

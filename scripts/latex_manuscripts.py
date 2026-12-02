@@ -55,7 +55,7 @@ def body_tex(blocks):
             parts.append('\\begin{equation}\n' + block[1] + '\n\\end{equation}')
         elif kind == 'figure':
             height = {
-                'probe_architecture': '.24',
+                'fluoride_probe_pipeline': '.24',
                 'chemical_generalization': '.27',
                 'constrained_coordination': '.29',
                 'sambvca_steric_maps': '.30',

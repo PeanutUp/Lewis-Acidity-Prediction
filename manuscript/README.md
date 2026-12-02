@@ -27,13 +27,15 @@ Create editable journal projects with `python scripts/package_latex.py --output
 and `supplement.tex` as the supplement. Edit `body.tex` and
 `supporting_information_body.tex` directly within that project.
 
-Edit `figures/probe_architecture.svg` to change Figure 1 and regenerate its vector PDF.
+Figure 1 uses generated raster pictograms in `figures/pipeline_icons/`.
+Edit the layout in `scripts/draw_probe_pipeline.py` and run that script
+to regenerate the PDF and PNG. The journal ZIPs include this layout source.
 
 Install `python-docx` and `pandas` for the source generator, and `matplotlib`, `rdkit`, and `cairosvg` for the figure generator. The compile script
 uses Tectonic (or the executable in `TECTONIC`); it downloads missing TeX packages
 on first use. Alternatively, upload the whole manuscript directory to Overleaf,
 choose the article or supplement root file for the target journal, and use XeLaTeX
-with BibTeX. Include the vector figure PDFs and both local style/BibTeX files.
+with BibTeX. Include the figure PDFs and both local style/BibTeX files.
 
 Official guidance:
 [Digital Discovery](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/digital-discovery),

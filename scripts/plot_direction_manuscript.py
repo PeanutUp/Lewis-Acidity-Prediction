@@ -13,6 +13,11 @@ from rdkit import Chem
 from rdkit.Chem import rdDepictor
 from rdkit.Chem.Draw import rdMolDraw2D
 
+if __package__:
+    from .draw_probe_pipeline import render as render_pipeline
+else:
+    from draw_probe_pipeline import render as render_pipeline
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "manuscript/figures"
@@ -66,14 +71,6 @@ def save(fig, filename):
     fig.savefig(OUT / f"{filename}.pdf", bbox_inches="tight", pad_inches=.07)
     fig.savefig(OUT / f"{filename}.png", dpi=270, bbox_inches="tight", pad_inches=.07)
     plt.close(fig)
-
-
-def architecture():
-    from cairosvg import svg2pdf, svg2png
-
-    source = OUT / "probe_architecture.svg"
-    svg2pdf(url=str(source), write_to=str(source.with_suffix(".pdf")))
-    svg2png(url=str(source), write_to=str(source.with_suffix(".png")), scale=2.0)
 
 
 def molecule(smiles):
@@ -131,7 +128,7 @@ def toc():
 def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "pdf.fonttype": 42})
     OUT.mkdir(exist_ok=True)
-    architecture()
+    render_pipeline(OUT / "pipeline_icons", OUT)
     arsenic()
     toc()
     for source in [

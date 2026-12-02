@@ -18,9 +18,9 @@ Figure 1 follows a free acid through the model. Starting at the acceptor, we use
 
 \begin{figure*}[tb]
 \centering
-\includegraphics[width=.90\textwidth,height=.24\textheight,keepaspectratio]{figures/probe_architecture.pdf}
-\caption{Architecture of the virtual fluoride probe model. A graph encoder describes the free acid, and the probe module gathers the atom features around each candidate direction. The weighted probe features supply a correction to the molecular FIA estimate. An aligned adduct supplies a direction target during training. At inference the model returns one FIA estimate and the highest-weight physical candidate. The schematic shows example probe locations around the acceptor.}
-\label{fig:probe_architecture}
+\includegraphics[width=.90\textwidth,height=.24\textheight,keepaspectratio]{figures/fluoride_probe_pipeline.pdf}
+\caption{Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. The probe module places candidates around the accepting atom and scores them from local features. The weighted probe features correct FIA, and the highest-weight physical probe gives the predicted direction. During training, an aligned fluoride adduct supplies the reference direction.}
+\label{fig:fluoride_probe_pipeline}
 \end{figure*}
 
 A ViSNet encoder gives every atom scalar and vector features. \cite{wang2024visnet} For each probe, we collect the scalar features in smooth shells around the virtual fluoride and project the acceptor vectors along the probe direction. A small network scores the resulting contexts. Their normalized weights determine how much each context contributes to a correction to the whole-molecule prediction. The most highly weighted physical candidate gives the predicted direction. This construction keeps the FIA estimate invariant to rotation and lets the predicted direction rotate with the molecular coordinates.
