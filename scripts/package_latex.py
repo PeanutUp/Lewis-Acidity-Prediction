@@ -41,7 +41,8 @@ def main():
         figure_source = project / 'figure_source'
         figure_source.mkdir(exist_ok=True)
         shutil.copy2(ROOT / 'scripts' / 'draw_probe_pipeline.py', figure_source)
-        shutil.copytree(MANUSCRIPT / 'figures' / 'pipeline_icons', figure_source / 'pipeline_icons', dirs_exist_ok=True)
+        for folder in ('pipeline_icons', 'pipeline_fonts'):
+            shutil.copytree(MANUSCRIPT / 'figures' / folder, figure_source / folder, dirs_exist_ok=True)
         if journal == 'Digital_Discovery':
             shutil.copy2(MANUSCRIPT / 'rsc_review.sty', project / 'rsc_review.sty')
             reference = project / 'template_reference'

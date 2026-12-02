@@ -35,3 +35,8 @@ distribution, maintained at https://github.com/josephwright/achemso under LPPL
 1.3c or later. The class is a compilation dependency rather than copied project
 code. Tectonic 0.17.0 is used for the checked PDFs; local compiler/cache files
 remain outside version control under `work/tex/`.
+
+Figure 1 uses DM Sans by the DM Sans Project Authors under the SIL Open Font
+License 1.1. Static Latin instances and the license are bundled in
+`manuscript/figures/pipeline_fonts/`. The upstream source is at
+https://github.com/google/fonts/tree/main/ofl/dmsans.

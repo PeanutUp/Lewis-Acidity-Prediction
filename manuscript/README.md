@@ -29,7 +29,8 @@ and `supplement.tex` as the supplement. Edit `body.tex` and
 
 Figure 1 uses generated raster pictograms in `figures/pipeline_icons/`.
 Edit the layout in `scripts/draw_probe_pipeline.py` and run that script
-to regenerate the PDF and PNG. The journal ZIPs include this layout source.
+to regenerate the PDF and PNG. The journal ZIPs include the layout source,
+pictograms, and the DM Sans fonts used for labels.
 
 Install `python-docx` and `pandas` for the source generator, and `matplotlib`, `rdkit`, and `cairosvg` for the figure generator. The compile script
 uses Tectonic (or the executable in `TECTONIC`); it downloads missing TeX packages

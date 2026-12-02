@@ -61,7 +61,7 @@
     [
       "figure",
       "fluoride_probe_pipeline",
-      "Figure 1. Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. The probe module places candidates around the accepting atom and scores them from local features. The weighted probe features correct FIA, and the highest-weight physical probe gives the predicted direction. During training, an aligned fluoride adduct supplies the reference direction."
+      "Figure 1. Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. Virtual fluoride probes sample candidate binding directions around the accepting atom. Their learned weights determine the correction to the base FIA, and the highest-weight physical probe gives the predicted direction. The aligned adduct direction supervises the probe weights during training."
     ],
     [
       "p",
