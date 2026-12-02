@@ -3,13 +3,13 @@
   "documents": {
     "digital_discovery": {
       "pages": 5,
-      "bytes": 908609,
-      "sha256": "eb7ca59d318210d0c6c0a664f0b908822887e7a0afec0799616c414e396ca9d3",
+      "bytes": 896329,
+      "sha256": "7ae68a12e5b69bacf196f42652c83ebcce277597477dbfc358fd0f09c6bdbc1d",
       "missing_glyphs": 0,
       "undefined_references": 0,
       "overfull_boxes": 0,
       "figure_table_pages": {
-        "Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. Virtual fluoride probes sample candidate binding directions around the accepting atom. Their learned weights determine the correction to the base FIA, and the highest-weight physical probe gives the predicted direction. The aligned adduct direction supervises the probe weights during training.": 2,
+        "Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. Adduct directions guide the probe weights during training. Weighted probe features correct the FIA, and the highest-weight physical probe gives the predicted direction. For the held-out boron acid B_3_YT009201, the maps show the nearest sampled probe's weight on each hemisphere. The three highest physical weights are listed.": 2,
         "Local structure of a boron cage and a phosphorus cage before and after fluoride binding. The drawings identify the ligand framework, and the projected structures show the three original donors and the fluoride in the adduct. Structures were aligned on the donor vectors. Both molecules are training-set illustrations.": 3,
         "SambVca maps of two selected positive held-out cases. Color indicates the height of the occupied ligand surface within 3.5 \u00c5 of the acceptor, viewed along the acceptor\u2013sulfur axis. Circles and stars mark the model and optimized-adduct directions projected at the same radius for each compound. The angle errors are calculated in three dimensions.": 3,
         "Two tridentate As(III) macrocycles with comparable sums of the three C\u2013As\u2013C bond angles and different reference affinities. Structures are redrawn from FIA49k SMILES. The molecules illustrate variation in donor geometry and ligand electronics across the dataset.": 4,
@@ -26,13 +26,13 @@
     },
     "jcim": {
       "pages": 7,
-      "bytes": 947268,
-      "sha256": "54bcb78d2b29b803d5a220a2f391e3b6c8bbf14b548f0f87d494107bd7dce1df",
+      "bytes": 934910,
+      "sha256": "ca0021220f484d80caecdf7dd294821fcb87d66ff97e4da64ec78ed5ab1a6f1a",
       "missing_glyphs": 0,
       "undefined_references": 0,
       "overfull_boxes": 0,
       "figure_table_pages": {
-        "Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. Virtual fluoride probes sample candidate binding directions around the accepting atom. Their learned weights determine the correction to the base FIA, and the highest-weight physical probe gives the predicted direction. The aligned adduct direction supervises the probe weights during training.": 3,
+        "Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. Adduct directions guide the probe weights during training. Weighted probe features correct the FIA, and the highest-weight physical probe gives the predicted direction. For the held-out boron acid B_3_YT009201, the maps show the nearest sampled probe's weight on each hemisphere. The three highest physical weights are listed.": 3,
         "Local structure of a boron cage and a phosphorus cage before and after fluoride binding. The drawings identify the ligand framework, and the projected structures show the three original donors and the fluoride in the adduct. Structures were aligned on the donor vectors. Both molecules are training-set illustrations.": 4,
         "SambVca maps of two selected positive held-out cases. Color indicates the height of the occupied ligand surface within 3.5 \u00c5 of the acceptor, viewed along the acceptor\u2013sulfur axis. Circles and stars mark the model and optimized-adduct directions projected at the same radius for each compound. The angle errors are calculated in three dimensions.": 5,
         "Two tridentate As(III) macrocycles with comparable sums of the three C\u2013As\u2013C bond angles and different reference affinities. Structures are redrawn from FIA49k SMILES. The molecules illustrate variation in donor geometry and ligand electronics across the dataset.": 6,

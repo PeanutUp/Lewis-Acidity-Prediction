@@ -152,9 +152,10 @@ def content():
       '1.22 times the sum of the acceptor and fluoride covalent radii. A probe therefore samples the ligand atoms '
       'that would surround fluoride on that side of the acceptor.')
     fig('fluoride_probe_pipeline', 'Architecture of the virtual fluoride probe model. ViSNet encodes the free acid '
-        'and predicts a base FIA. Virtual fluoride probes sample candidate binding directions around the accepting '
-        'atom. Their learned weights determine the correction to the base FIA, and the highest-weight physical probe '
-        'gives the predicted direction. The aligned adduct direction supervises the probe weights during training.')
+        'and predicts a base FIA. Adduct directions guide the probe weights during training. Weighted probe features '
+        'correct the FIA, and the highest-weight physical probe gives the predicted direction. For the held-out boron '
+        "acid B_3_YT009201, the maps show the nearest sampled probe's weight on each hemisphere. The three highest "
+        'physical weights are listed.')
     p('A ViSNet encoder gives every atom scalar and vector features. [20] For each probe, we collect the scalar '
       'features in smooth shells around the virtual fluoride and project the acceptor vectors along the probe direction. '
       'A small network scores the resulting contexts. Their normalized weights determine how much each context '

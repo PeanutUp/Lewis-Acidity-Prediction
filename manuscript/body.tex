@@ -19,7 +19,7 @@ Figure 1 follows a free acid through the model. Starting at the acceptor, we use
 \begin{figure*}[tb]
 \centering
 \includegraphics[width=.90\textwidth,height=.24\textheight,keepaspectratio]{figures/fluoride_probe_pipeline.pdf}
-\caption{Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. Virtual fluoride probes sample candidate binding directions around the accepting atom. Their learned weights determine the correction to the base FIA, and the highest-weight physical probe gives the predicted direction. The aligned adduct direction supervises the probe weights during training.}
+\caption{Architecture of the virtual fluoride probe model. ViSNet encodes the free acid and predicts a base FIA. Adduct directions guide the probe weights during training. Weighted probe features correct the FIA, and the highest-weight physical probe gives the predicted direction. For the held-out boron acid B\_\allowbreak{}3\_\allowbreak{}YT009201, the maps show the nearest sampled probe's weight on each hemisphere. The three highest physical weights are listed.}
 \label{fig:fluoride_probe_pipeline}
 \end{figure*}
 

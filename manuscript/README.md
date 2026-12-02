@@ -30,7 +30,10 @@ and `supplement.tex` as the supplement. Edit `body.tex` and
 Figure 1 uses generated raster pictograms in `figures/pipeline_icons/`.
 Edit the layout in `scripts/draw_probe_pipeline.py` and run that script
 to regenerate the PDF and PNG. The journal ZIPs include the layout source,
-pictograms, and the DM Sans fonts used for labels.
+pictograms, fonts, and the stored probe weights for the held-out boron acid.
+The data file identifies the evaluated checkpoint and records each candidate
+direction and its learned weight. The hemisphere colors use the nearest
+sampled candidate.
 
 Install `python-docx` and `pandas` for the source generator, and `matplotlib`, `rdkit`, and `cairosvg` for the figure generator. The compile script
 uses Tectonic (or the executable in `TECTONIC`); it downloads missing TeX packages
