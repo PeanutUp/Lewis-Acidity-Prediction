@@ -110,13 +110,13 @@ budget comparisons. The
 covers the steric-only direction baseline, the joint direction/FIA error
 analysis and the P(III) comparison.
 
-## Rebuild the figures and paper
+## Recreate direction and steric maps
 
-The [manuscript guide](../manuscript/README.md) lists the figure requirements,
-both journal builds, and the LaTeX ZIP export. The Figure 1 renderer uses the
-included pictograms and stored weights from a held-out molecule. The
-[steric-map instructions](../reports/pocket/directional_maps/sambvca/README.md)
-give the inputs for reproducing the SambVca examples.
+Install the [figure requirements](../requirements-figures.txt). Follow the
+[direction-map workflow](../reports/pocket/directional_maps/README.md) for
+the masking analysis and held-out examples, and the
+[SambVca instructions](../reports/pocket/directional_maps/sambvca/README.md)
+for the steric maps. The published tables and case data are included in `reports/`.
 
 Run `python -m pytest -q` to check the geometry parser, partition isolation,
 checkpoint compatibility, model invariance and direction supervision.

@@ -138,9 +138,7 @@ python -m lewis_acidity.predict --ensemble checkpoints/screening/ensemble_xtb.js
 
 - [DimeNet++ FIA results](dimenet_metrics.csv)
 - [DimeNet++ angle diagnostics](dimenet_donor_directions.csv)
-- [Held-out angular distributions](adduct_direction.pdf)
 - [ViSNet accuracy comparisons](vector_metrics.csv)
-- [ViSNet training curves](vector_validation.pdf)
 - [ViSNet direction diagnostics](vector_pose_directions.csv)
 - [Matched six-network comparison](six_model_comparison.csv)
 - [PBEh-3c ensemble recipe](ensemble_pbeh.json)

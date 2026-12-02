@@ -109,13 +109,11 @@ comparisons also report a simultaneous interval over the four budgets.
 
 ## Files
 
-- [Architecture and training commands](../../README.md#dimenet-with-binding-response-supervision)
+- [Observed-input controls](observed_inputs_official.csv)
 - [Official prediction metrics](official_test_metrics.csv)
 - [Official response metrics](official_test_responses.csv)
 - [Single-seed architecture pilots](pilots_test_metrics.csv)
 - [Independent scaffold prediction metrics](scaffold_test_metrics.csv)
 - [Official routing table](official_test_routing.csv)
 - [Scaffold routing table](scaffold_test_routing.csv)
-- [Observed adduct input comparison](observed_binding_inputs.pdf)
-- [Fixed-budget refinement figure](selective_refinement.pdf)
 - [Training runs and checkpoint hashes](run_manifest.json)

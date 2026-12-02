@@ -9,12 +9,7 @@ each direction should contribute to the FIA estimate. Optimized adducts
 supervise the direction weights during training. A prediction uses the free
 acid and the index of its accepting atom.
 
-![Overview of the adduct-guided virtual fluoride probe model](manuscript/figures/fluoride_probe_pipeline.png)
-
-[Manuscript](manuscript/compiled/digital_discovery.pdf) ·
-[Supporting information](manuscript/compiled/digital_discovery_si.pdf) ·
-[Reproduction guide](docs/reproduction.md) ·
-[Run records](reports/pocket/README.md)
+[Reproduction guide](docs/reproduction.md) · [Run records](reports/pocket/README.md)
 
 ## Quick start
 
@@ -64,7 +59,6 @@ molecules with eligible alignments. See the
 | Train and evaluate | [Reproduction guide](docs/reproduction.md) |
 | Use the frozen models | [Checkpoints and input geometries](checkpoints/screening/README.md) |
 | Restore benchmark exports | [Versioned predictions and split manifests](artifacts/README.md) |
-| Rebuild the paper | [LaTeX sources and figures](manuscript/README.md) |
 | Run regression checks | `python -m pytest -q` in the [benchmark environment](requirements-benchmark.txt) |
 
 ## Citation and data

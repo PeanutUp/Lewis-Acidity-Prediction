@@ -268,8 +268,6 @@ reports/*/*_test*.csv
 reports/*/*_validate.csv
 reports/grouped*/manifest.csv
 reports/geometry_diagnostics.csv
-manuscript/*.docx
-manuscript/*.pdf
 
 # Frozen binaries are transported in verified chunks; restore with the helper.
 /checkpoints/*.gz
@@ -277,11 +275,23 @@ manuscript/*.pdf
 /checkpoints/*_evaluation/
 !/artifacts/predictions/
 !/artifacts/predictions/*.part-*
-/manuscript/compiled/*
-!/manuscript/compiled/*.pdf
-!/manuscript/compiled/*.bbl
-/manuscript/review/
 
 # Full chemical diagnostics are reproducibly regenerated and included in the archive.
 /reports/chemistry/center_geometry.csv
 /reports/chemistry/test_diagnostics.csv.gz
+# Local submission workspace and rendered research figures.
+/manuscript/
+/reports/**/*.pdf
+/reports/**/*.png
+/reports/**/*.svg
+/reports/latex_build_verification.json
+/reports/latex_standalone_verification.json
+/scripts/article_content.py
+/scripts/build_manuscripts.py
+/scripts/compile_manuscripts.sh
+/scripts/latex_manuscripts.py
+/scripts/package_latex.py
+/scripts/plot_chemistry.py
+/scripts/plot_direction_manuscript.py
+/scripts/plot_results.py
+/scripts/verify_manuscripts.py

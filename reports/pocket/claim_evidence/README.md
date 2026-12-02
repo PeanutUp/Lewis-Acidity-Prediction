@@ -30,7 +30,6 @@ partitions. The direction-regime table links the official test predictions
 to the subset with aligned adducts.
 
 - [Geometry-only controls](steric_direction_comparisons.csv)
-- [Joint errors figure](joint_direction_fia_errors.pdf)
 - [Chemical class counts by joint error region](joint_quadrant_composition.csv)
 - [Sensitivity to angle and FIA cutoffs](piii_enrichment_threshold_sensitivity.csv)
 - [Binding energy comparisons by receptor class and ligand denticity](binding_energy_increment_by_cohort.csv)

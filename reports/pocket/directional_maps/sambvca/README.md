@@ -22,7 +22,6 @@ The stated angular errors are computed in three dimensions. The axes,
 shared color bar, vector contours and annotations are assembled in
 Matplotlib. Molecule diagrams are drawn with RDKit.
 
-- [SambVca figure PDF](sambvca_steric_maps.pdf)
 - [SambVca values and axis metadata](sambvca_summary.csv)
 - [Selected cases and FIA comparisons](../positive_cases.csv)
 

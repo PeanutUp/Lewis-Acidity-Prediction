@@ -47,10 +47,9 @@ frozen throughout. These figures characterize the fitted directional model.
 
 ## Files
 
-- [Cage examples](direction_maps_cages.pdf)
-- [Held-out examples](direction_maps_held_out.pdf)
 - [Case-level results](direction_cases.csv)
 - [Candidate weights, directions and sensitivities](candidate_directions.csv)
+- [Held-out boron example and probe weights](probe_weight_example.json)
 - [Main-test masking summary](masking_summary.csv)
 - [Per-molecule masking results](test_masking.csv.gz)
 
@@ -59,7 +58,7 @@ from the repository root.
 
 ## Positive held-out examples for the main text
 
-The two examples in [Positive cases](positive_direction_cases.pdf) were selected
+The two examples in [the selected case table](positive_cases.csv) were selected
 after evaluation to illustrate cases where direction prediction and FIA
 prediction both improve. The starting pool contains all 4,297 scorable
 official test acids. The filters require a supervised angular error of at most
@@ -83,7 +82,6 @@ isotropic representation. All use the same training seed and budget.
 
 - [Selection pool and flags](positive_case_pool.csv)
 - [Selected case values](positive_cases.csv)
-- [PNG version](positive_direction_cases.png)
 
 Reproduce with `python -m scripts.plot_positive_direction_cases --device cuda:0`
 after producing the main-test masking table.
