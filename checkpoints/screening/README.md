@@ -1,6 +1,8 @@
 # Frozen screening models
 
-The two recipes use the checkpoints from the manuscript experiments. Each
+The [standalone adduct-guided ViSNet](vector-norm-pose-s1.pt.gz) takes PBEh-3c
+free-acid geometry and can be loaded directly with `fia-predict --checkpoint`.
+The two ensemble recipes use checkpoints from the manuscript experiments. Each
 entry records both its loadable archive SHA-256 and the original training
 checkpoint SHA-256. Prediction verifies the archived bytes before loading
 weights.

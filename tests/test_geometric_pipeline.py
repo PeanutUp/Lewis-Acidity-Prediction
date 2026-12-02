@@ -3,6 +3,7 @@ import pytest
 import torch
 from lewis_acidity.data import (MixedGeometries, Molecules, collate, content_fingerprint,
                                split_indices, verify_geometry_alignment)
+from lewis_acidity.grouped import assignment, group_key, scaffold_key
 from lewis_acidity.model import AcidityNet
 from lewis_acidity.prepare import parse_xyz
 from lewis_acidity.train import load_checkpoint
@@ -131,3 +132,9 @@ def test_convex_ensemble_uses_element_override_and_default():
         blend_predictions(predictions, [5, 13], dict(default=[1., 1.]))
     weights = fit_weights(predictions, [9., 4.], [.5, .5], penalty=.01)
     assert weights[1] > .99
+
+
+def test_ligand_grouping_ignores_fragment_order_and_chemical_substitution_for_scaffolds():
+    assert group_key('Cl.[O]C') == group_key('[O]C.Cl')
+    assert assignment(group_key('Cl.[O]C')) == assignment(group_key('[O]C.Cl'))
+    assert scaffold_key('Cc1ccccc1.[Cl]') == scaffold_key('Fc1ccccc1.[Br]')

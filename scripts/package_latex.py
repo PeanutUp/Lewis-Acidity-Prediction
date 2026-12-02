@@ -1,11 +1,13 @@
 """Create journal-specific, directly editable LaTeX projects."""
 import argparse
 from pathlib import Path
+import re
 import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUSCRIPT = ROOT / 'manuscript'
+FIGURES = re.compile(r'\bincludegraphics(?:\s*\[[^\]]*\])?\s*\{(figures/[^}]+\.pdf)\}')
 
 
 def main():
@@ -20,40 +22,42 @@ def main():
     )
     for journal, article, supplement in variants:
         project = output / journal
-        project.mkdir(exist_ok=True)
-        for source, target in (
-            (article + '.tex', 'main.tex'),
-            (supplement + '.tex', 'supplement.tex'),
-            ('body.tex', 'body.tex'),
-            ('supporting_information_body.tex', 'supporting_information_body.tex'),
-            ('references.bib', 'references.bib'),
-            ('compiled/' + article + '.bbl', 'main.bbl'),
-            ('compiled/' + supplement + '.bbl', 'supplement.bbl'),
-            ('compiled/' + article + '.pdf', 'article_preview.pdf'),
-            ('compiled/' + supplement + '.pdf', 'supplement_preview.pdf'),
-        ):
-            shutil.copy2(MANUSCRIPT / source, project / target)
-        figures = project / 'figures'
-        figures.mkdir(exist_ok=True)
-        for source in (MANUSCRIPT / 'figures').glob('*.pdf'):
-            if source.name != 'probe_architecture.pdf':
-                shutil.copy2(source, figures / source.name)
-        figure_source = project / 'figure_source'
-        figure_source.mkdir(exist_ok=True)
-        shutil.copy2(ROOT / 'scripts' / 'draw_probe_pipeline.py', figure_source)
+        sources = {
+            'main.tex': MANUSCRIPT / f'{article}.tex',
+            'supplement.tex': MANUSCRIPT / f'{supplement}.tex',
+            'body.tex': MANUSCRIPT / 'body.tex',
+            'supporting_information_body.tex': MANUSCRIPT / 'supporting_information_body.tex',
+            'references.bib': MANUSCRIPT / 'references.bib',
+            'main.bbl': MANUSCRIPT / 'compiled' / f'{article}.bbl',
+            'supplement.bbl': MANUSCRIPT / 'compiled' / f'{supplement}.bbl',
+            'article_preview.pdf': MANUSCRIPT / 'compiled' / f'{article}.pdf',
+            'supplement_preview.pdf': MANUSCRIPT / 'compiled' / f'{supplement}.pdf',
+            'figure_source/draw_probe_pipeline.py': ROOT / 'scripts' / 'draw_probe_pipeline.py',
+        }
+        figure_paths = {
+            figure for source in sources.values() if source.suffix == '.tex'
+            for figure in FIGURES.findall(source.read_text())
+        }
+        sources.update({figure: MANUSCRIPT / figure for figure in figure_paths})
         for folder in ('pipeline_icons', 'pipeline_fonts', 'pipeline_data'):
-            shutil.copytree(MANUSCRIPT / 'figures' / folder, figure_source / folder, dirs_exist_ok=True)
+            for asset in (MANUSCRIPT / 'figures' / folder).iterdir():
+                if asset.is_file():
+                    sources[f'figure_source/{folder}/{asset.name}'] = asset
         if journal == 'Digital_Discovery':
-            shutil.copy2(MANUSCRIPT / 'rsc_review.sty', project / 'rsc_review.sty')
-            reference = project / 'template_reference'
-            reference.mkdir(exist_ok=True)
-            shutil.copy2(MANUSCRIPT / 'rsc_official_article_template.tex', reference / 'rsc_official_article_template.tex')
+            sources['rsc_review.sty'] = MANUSCRIPT / 'rsc_review.sty'
+
+        for target, source in sources.items():
+            path = project / target
+            path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, path)
+
         attribution = (
             'The RSC layout derives from the Royal Society of Chemistry author template '
-            '(copyright RSC 2016); the retained publisher template is in template_reference/.\n'
+            '(copyright Royal Society of Chemistry, 2016).\n'
+            'https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/article-templates\n'
             if journal == 'Digital_Discovery' else
             'The ACS layout uses the standard TeX Live achemso class and bibliography style '
-            '(LPPL 1.3c or later; https://github.com/josephwright/achemso).\n'
+            '(LPPL 1.3c or later, https://github.com/josephwright/achemso).\n'
         )
         (project / 'TEX_SOURCES.txt').write_text(attribution, encoding='utf-8')
         (project / 'README_ZH.txt').write_text(
@@ -63,21 +67,21 @@ def main():
             '补充材料直接编辑 supporting_information_body.tex。\n'
             '编译补充材料时，把主文件改为 supplement.tex。\n'
             '参考文献编辑 references.bib，图片位于 figures/。\n'
-            '项目包含正文、PDF 插图和参考文献源文件，可直接在 Project 或 Overleaf 修改。\n'
-            '架构图的布局和原始图标位于 figure_source/。安装 Matplotlib 和 Pillow 后，\n'
+            '架构图的布局、字体、图标和权重数据位于 figure_source/。安装 Matplotlib 和 Pillow 后，\n'
             '运行 python figure_source/draw_probe_pipeline.py --assets figure_source/pipeline_icons --output figures 重建架构图。\n'
-            '本地编译使用 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX，或 latexmk -xelatex main.tex。\n'
-            '使用标准 TeX Live 环境，其中包括 achemso、rsc 文献样式和所用字体。\n'
+            '本地编译可用 latexmk -xelatex main.tex，或依次运行 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX。\n'
+            '使用标准 TeX Live 环境，其中包括 achemso、RSC 文献样式和所用字体。\n'
             '随包的 bbl 是已生成的参考文献排版文件，更新引用后请重新运行 BibTeX。\n',
             encoding='utf-8',
         )
         archive = output / f'{journal}_LaTeX_Project.zip'
+        members = [*sources, 'TEX_SOURCES.txt', 'README_ZH.txt']
         with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as zipped:
-            for path in sorted(project.rglob('*')):
-                if path.is_file():
-                    zipped.write(path, path.relative_to(project))
+            for member in sorted(members):
+                zipped.write(project / member, member)
         with zipfile.ZipFile(archive) as zipped:
-            assert zipped.testzip() is None
+            if corrupt := zipped.testzip():
+                raise ValueError(f'Invalid LaTeX archive member: {corrupt}')
         print(archive)
 
 

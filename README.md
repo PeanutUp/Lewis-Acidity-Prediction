@@ -1,25 +1,25 @@
 # Learning Directional Coordination Environments for Lewis Acidity Prediction
 
-This repository accompanies our study of gas-phase fluoride ion affinity (FIA)
-in p-block Lewis acids. Acceptor-centered virtual fluoride probes let a 3D
-network read the space around the binding site. During training, optimized
-fluoride adducts provide reference coordination directions. At inference, the
-network takes the free acid and its accepting atom.
+Simin Huang, Shenqi Zong, Han Chen, and Shaoguang Zhang · Tsinghua University
 
-![Overview of the adduct-guided virtual fluoride model](manuscript/figures/fluoride_probe_pipeline.png)
+We predict gas-phase fluoride ion affinity (FIA) from a single free-acid
+structure. Our method places virtual fluoride probes around the accepting atom,
+encodes the local environment at each candidate position, and learns how much
+each direction should contribute to the FIA estimate. Optimized adducts
+supervise the direction weights during training. A prediction uses the free
+acid and the index of its accepting atom.
 
-The PBEh-3c ensemble has a mean absolute error of **9.85 kJ/mol** on the FIA49k
-main test set (6,732 molecules) and **14.06 kJ/mol** across the five additional
-tests (2,920 molecules). The GFN2-xTB ensemble has a main-test MAE of
-**11.01 kJ/mol**. The [evaluation tables](reports/pocket/) report per-test,
-per-class, direction, and ablation results against the published DSD-BLYP
-reference.
+![Overview of the adduct-guided virtual fluoride probe model](manuscript/figures/fluoride_probe_pipeline.png)
 
-## Install
+[Manuscript](manuscript/compiled/digital_discovery.pdf) ·
+[Supporting information](manuscript/compiled/digital_discovery_si.pdf) ·
+[Reproduction guide](docs/reproduction.md) ·
+[Run records](reports/pocket/README.md)
 
-Use Python 3.10. Install PyTorch 2.6 for your CPU or CUDA 12.4, then install the
-package and the matching PyTorch Geometric extensions. The published runs used
-PyTorch 2.6.0 and PyTorch Geometric 2.6.1.
+## Quick start
+
+Use Python 3.10 and run the commands from the repository root. The PyTorch
+installation below is for CPU. Use the `/cu124` wheel index for CUDA 12.4.
 
 ```bash
 python3.10 -m venv .venv
@@ -29,78 +29,47 @@ python -m pip install '.[screening]'
 bash scripts/install_directional.sh
 ```
 
-For CUDA 12.4, use the PyTorch index ending in `/cu124` in place of `/cpu`.
-Install [`requirements-benchmark.txt`](requirements-benchmark.txt) for the full
-benchmark environment, or add [`requirements-figures.txt`](requirements-figures.txt)
-to regenerate figures. Run commands from the repository root.
-
-## Predict FIA from an XYZ file
+Run the released direction-supervised ViSNet on an example free acid.
 
 ```bash
-python scripts/restore_artifacts.py
-fia-predict --ensemble checkpoints/screening/ensemble_pbeh.json \
-  --xyz examples/geometries/P_3_YB005906_pbeh.xyz \
-  --center-index 0 --output outputs/pbeh.csv
-
-fia-predict --ensemble checkpoints/screening/ensemble_xtb.json \
-  --xyz examples/geometries/P_3_YB005906_xtb.xyz \
-  --center-index 0 --output outputs/xtb.csv
+fia-predict --checkpoint checkpoints/screening/vector-norm-pose-s1.pt.gz \
+  --xyz examples/geometries/P_3_YB005906_pbeh.xyz --center-index 0 \
+  --output outputs/predictions.csv
 ```
 
-Use the geometry method named by the recipe and pass the zero-based index of the
-accepting atom. Coordinates are in ångströms. The first recipe combines
-DimeNet++, EGNN, and the direction-supervised ViSNet. The second contains three
-DimeNet++ models fine-tuned for GFN2-xTB geometries. Both output FIA in kJ/mol, a
-model-disagreement standard deviation, and checkpoint provenance.
-[Pretrained model details](checkpoints/screening/README.md) |
-[Example inputs](examples/README.md)
+The command writes FIA in kJ/mol and a provenance file. For your own molecule,
+provide the free-acid XYZ in ångströms and the zero-based index of its accepting
+atom. Use the [screening recipes](checkpoints/screening/README.md) for the
+PBEh-3c and GFN2-xTB ensembles.
 
-## Reproduce the virtual-probe experiment
+## Results on FIA49k
 
-```bash
-fia-prepare --data-dir .data
-python -m lewis_acidity.pocket_targets --frame donors --output .data/pocket-donor-poses.npz
+| Model | Free-acid geometry | Main-test MAE | Five additional tests, pooled MAE |
+| --- | --- | ---: | ---: |
+| Direction-supervised ViSNet | PBEh-3c | 11.26 | 15.28 |
+| Six-network screening ensemble | PBEh-3c | 9.85 | 14.06 |
+| Three-network screening ensemble | GFN2-xTB | 11.01 | 15.36 |
 
-fia-train --kind visnet --vector-norm --readout sum --hidden 96 --layers 5 \
-  --pocket directional --pose-targets .data/pocket-donor-poses.npz --pose-weight 0.025 \
-  --batch-size 64 --lr 0.0007 --ema-decay 0.995 --epochs 48 --seed 1 \
-  --device cuda:0 --output runs/vector-norm-pose-s1
+MAE is reported in kJ/mol against the DSD-BLYP reference. The supervised
+ViSNet achieves a median direction error of **15.1°** on the 4,297 main-test
+molecules with eligible alignments. See the
+[ablation and screening results](reports/pocket/README.md) and
+[chemical case analyses](reports/pocket/claim_evidence/README.md).
 
-fia-evaluate runs/vector-norm-pose-s1/best.pt --device cuda:0 --split test
-```
+## Repository guide
 
-Data preparation downloads the versioned FIA49k archive and targets. The
-direction targets are generated by aligning optimized adducts to their free
-acids. Only training directions enter the model's loss. Choose checkpoints
-using validation FIA and evaluate the held-out sets separately.
-
-See the [extended reproduction guide](docs/reproduction.md) for baseline
-training, geometry-source comparisons, scaffold evaluation, and binding-energy
-controls. The [directional evidence report](reports/pocket/claim_evidence/README.md)
-covers the steric-only direction baseline, direction/FIA error analysis, and
-P(III) comparison.
-
-## Repository map
-
-| Directory | Contents |
+| Task | Entry point |
 | --- | --- |
-| [`lewis_acidity/`](lewis_acidity/) | Data processing, models, training, prediction, and chemical diagnostics |
-| [`checkpoints/`](checkpoints/) and [`artifacts/`](artifacts/) | Frozen weights, inference recipes, and archived predictions |
-| [`examples/`](examples/) | Sample free-acid geometries |
-| [`reports/`](reports/) | Evaluation results and experiment records |
-| [`scripts/`](scripts/) | Artifact restoration, analyses, and figure and manuscript builds |
-| [`manuscript/`](manuscript/) | Article and supplement in LaTeX, publication figures, and compiled PDFs |
-| [`tests/`](tests/) | Scientific and software regression checks |
-| [`legacy/`](legacy/) | Historical experiments and upstream code |
+| Understand the model | [Probe module](lewis_acidity/pocket.py), [ViSNet integration](lewis_acidity/vector_net.py), [adduct alignment](lewis_acidity/pocket_targets.py) |
+| Train and evaluate | [Reproduction guide](docs/reproduction.md) |
+| Use the frozen models | [Checkpoints and input geometries](checkpoints/screening/README.md) |
+| Restore benchmark exports | [Versioned predictions and split manifests](artifacts/README.md) |
+| Rebuild the paper | [LaTeX sources and figures](manuscript/README.md) |
+| Run regression checks | `python -m pytest -q` in the [benchmark environment](requirements-benchmark.txt) |
 
-Run `python -m pytest -q` from the full benchmark environment. See
-[`manuscript/README.md`](manuscript/README.md) to build the journal variants.
+## Citation and data
 
-## Attribution
-
-FIA49k is provided by Sigmund et al. under CC BY 4.0.
-[Paper](https://doi.org/10.1002/anie.202401084) ·
-[Targets](https://doi.org/10.6084/m9.figshare.24635136.v1) ·
-[Geometries](https://doi.org/10.6084/m9.figshare.24635157.v1) ·
-[Released predictions](https://doi.org/10.6084/m9.figshare.24635187.v1).
-See [`THIRD_PARTY.md`](THIRD_PARTY.md) for upstream notices.
+Use [CITATION.cff](CITATION.cff) for manuscript citation details. FIA49k
+is provided by Sigmund et al. under CC BY 4.0. See the
+[dataset paper](https://doi.org/10.1002/anie.202401084) and
+[third-party notices](THIRD_PARTY.md) for source and license details.

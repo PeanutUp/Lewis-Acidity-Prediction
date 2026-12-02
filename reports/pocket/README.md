@@ -93,7 +93,8 @@ comparison. The vector architecture study uses a single seed, so its
 standalone result merits independent replication.
 
 ```bash
-python -m lewis_acidity.predict --ensemble reports/pocket/ensemble_pbeh.json \
+python scripts/restore_artifacts.py
+python -m lewis_acidity.predict --ensemble checkpoints/screening/ensemble_pbeh.json \
   --xyz acid_pbeh.xyz --center-index 0 --output predictions.csv
 ```
 
@@ -129,7 +130,7 @@ gives 10.48 kJ/mol MAE on the main test. The preceding mixed-geometry recipe
 gives 10.28 kJ/mol on those inputs.
 
 ```bash
-python -m lewis_acidity.predict --ensemble reports/pocket/ensemble_xtb.json \
+python -m lewis_acidity.predict --ensemble checkpoints/screening/ensemble_xtb.json \
   --xyz acid_xtb.xyz --center-index 0 --output predictions.csv
 ```
 

@@ -33,5 +33,6 @@
   "includes_generated_pipeline_icons": true,
   "pipeline_font": "DM Sans",
   "illustration_compound": "B_3_YT009201",
+  "referenced_figures_only": true,
   "pipeline_pdf_sha256": "d92582af03facb143a7893265f4593e911bde49a6c6c91dc4172bec1c2ec9caf"
 }

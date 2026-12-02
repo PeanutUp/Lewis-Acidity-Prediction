@@ -177,14 +177,6 @@ cython_debug/
 outputs_vae/
 predictions/
 predictions_on_egnn_testset/
-/legacy/dimenet/checkpoint
-/legacy/dimenet/logs/
-/legacy/dimenet/best/
-/legacy/egnn/best_predictions_analysis/
-/legacy/egnn/fia49k_full_converted/
-/legacy/egnn/fia49k_new_converted/
-/legacy/egnn/fia49k_new_logs/
-/legacy/egnn/n_body_system/
 logs/
 
 # Temporary and cache files
@@ -285,7 +277,6 @@ manuscript/*.pdf
 /checkpoints/*_evaluation/
 !/artifacts/predictions/
 !/artifacts/predictions/*.part-*
-!/manuscript/rsc_official_article_template.tex
 /manuscript/compiled/*
 !/manuscript/compiled/*.pdf
 !/manuscript/compiled/*.bbl

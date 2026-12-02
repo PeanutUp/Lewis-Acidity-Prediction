@@ -368,7 +368,7 @@ def build_latex(abstract, blocks):
 \setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
 \setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
 '''
-    rsc = r'''% RSC author-template layout; see rsc_official_article_template.tex and rsc_review.sty.
+    rsc = r'''% RSC author-template layout; see rsc_review.sty.
 \PassOptionsToPackage{hyphens}{url}
 \documentclass[twoside,twocolumn,9pt]{article}
 \usepackage{rsc_review}
