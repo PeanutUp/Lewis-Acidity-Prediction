@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 import torch
-from lewis_acidity.data import Molecules, collate, split_indices, content_fingerprint
+from lewis_acidity.data import (MixedGeometries, Molecules, collate, content_fingerprint,
+                               split_indices, verify_geometry_alignment)
 from lewis_acidity.model import AcidityNet
 from lewis_acidity.prepare import parse_xyz
 from lewis_acidity.train import load_checkpoint
@@ -99,3 +100,34 @@ def test_dataset_fingerprint_ignores_zip_container_but_detects_changed_values(tm
     assert content_fingerprint(a)==content_fingerprint(b)
     arrays['y'][0]+=1;np.savez_compressed(b,**arrays)
     assert content_fingerprint(a)!=content_fingerprint(b)
+
+
+def test_geometry_replacement_preserves_training_identity_and_targets(tmp_path):
+    primary, alternate = tmp_path/'primary.npz', tmp_path/'alternate.npz'
+    fields = dict(mol_id=['a', 'b'], N=[2, 1], Z=[5, 9, 5], y=[200., 300.],
+                  split=['train', 'validate'], center_index=[0, 0])
+    np.savez(primary, R=[[0., 0., 0.], [2., 0., 0.], [3., 0., 0.]], **fields)
+    np.savez(alternate, R=[[0., 0., 0.], [6., 0., 0.], [9., 0., 0.]], **fields)
+    verify_geometry_alignment(primary, alternate)
+    base, secondary = Molecules(primary), Molecules(alternate)
+    augmented = MixedGeometries(base, secondary, base.splits['train'], 1.)
+    assert len(augmented) == 1 and augmented[0]['y'] == 200.
+    assert torch.equal(augmented[0]['r'], secondary[0]['r'])
+    assert augmented[0]['edges'].shape == (2, 0)
+    assert base[1]['r'][0, 0] == 3.
+    fields['Z'] = [9, 5, 5]
+    np.savez(alternate, R=[[0., 0., 0.], [6., 0., 0.], [9., 0., 0.]], **fields)
+    with pytest.raises(ValueError, match='Z'):
+        verify_geometry_alignment(primary, alternate)
+
+
+def test_convex_ensemble_uses_element_override_and_default():
+    from lewis_acidity.ensemble import blend_predictions, fit_weights
+
+    predictions = [[1., 2.], [9., 4.]]
+    recipe = dict(default=[.75, .25], by_center={'5': [.25, .75]})
+    assert blend_predictions(predictions, [5, 13], recipe).tolist() == [7., 2.5]
+    with pytest.raises(ValueError, match='probability'):
+        blend_predictions(predictions, [5, 13], dict(default=[1., 1.]))
+    weights = fit_weights(predictions, [9., 4.], [.5, .5], penalty=.01)
+    assert weights[1] > .99

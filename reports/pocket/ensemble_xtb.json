@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "geometry": "GFN2-xTB",
+  "weights": {
+    "default": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "by_center": {}
+  },
+  "models": [
+    {
+      "path": "../../runs/pocket-xtb-standard-s1/best.pt",
+      "sha256": "d48078e68a4e6534ae0b36703c6c7cee04ada99c3b33e7865e01f55f8d18b937"
+    },
+    {
+      "path": "../../runs/pocket-xtb-standard-s2/best.pt",
+      "sha256": "907f0b7eef8cc10ac0ef73ba76035e442bd5387919ff596ffa2ecd0fdcd9c96c"
+    },
+    {
+      "path": "../../runs/pocket-xtb-standard-s3/best.pt",
+      "sha256": "12894ec797fc372c0794ac2d9ff08366b949399091fee022ffed737ea7b0dc3f"
+    }
+  ]
+}

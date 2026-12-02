@@ -97,6 +97,36 @@ class Molecules(Dataset):
     def __getitem__(self, i): return self.items[i]
 
 
+def verify_geometry_alignment(primary, alternate):
+    """The alternate coordinates must describe exactly the same ordered atoms."""
+    with np.load(primary, allow_pickle=False) as a, np.load(alternate, allow_pickle=False) as b:
+        for key in ('mol_id', 'N', 'Z', 'y', 'split', 'center_index'):
+            if not np.array_equal(a[key], b[key]):
+                raise ValueError(f'Geometry-source alignment differs: {key}')
+
+
+class MixedGeometries(Dataset):
+    """Sample a whole alternate geometry on the supplied training indices."""
+    def __init__(self, primary, alternate, indices, probability):
+        if not 0 < probability <= 1:
+            raise ValueError('The alternate geometry probability must be in (0, 1]')
+        self.primary = primary
+        self.alternate = alternate
+        self.indices = indices
+        self.probability = probability
+
+    def __len__(self):
+        return len(self.indices)
+
+    def __getitem__(self, position):
+        index = self.indices[position]
+        item = self.primary[index]
+        if torch.rand(()).item() < self.probability:
+            geometry = self.alternate[index]
+            return {**item, 'r': geometry['r'], 'edges': geometry['edges']}
+        return item
+
+
 def collate(items):
     counts = [len(item['z']) for item in items]
     offsets = np.r_[0, np.cumsum(counts)]
@@ -107,4 +137,8 @@ def collate(items):
                 counts=torch.tensor(counts), y=torch.tensor([i['y'] for i in items]),
                 index=torch.tensor([i['index'] for i in items]))
     if 'global' in items[0]: result['global'] = torch.stack([i['global'] for i in items])
+    if 'response_target' in items[0]:
+        result['response_target'] = torch.stack([i['response_target'] for i in items])
+    if 'pose_target' in items[0]:
+        result['pose_target'] = torch.stack([i['pose_target'] for i in items])
     return result

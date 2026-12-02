@@ -1,8 +1,8 @@
 import torch
 import pytest
-from egnn.fia49k_new_dataset import FIA49kNewDataset, collate_fn
-from egnn.fia49k_new_converter import get_atomic_number, process_molecule
-from egnn.qm9.utils import compute_mean_mad
+from legacy.egnn.fia49k_new_dataset import FIA49kNewDataset, collate_fn
+from legacy.egnn.fia49k_new_converter import get_atomic_number, process_molecule
+from legacy.egnn.qm9.utils import compute_mean_mad
 from lewis_acidity.grouped import group_key, assignment, scaffold_key
 
 

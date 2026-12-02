@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 import torch
 from torch.utils.data import DataLoader,Subset
-from .data import Molecules,collate
+from .data import Molecules,collate,verify_geometry_alignment
 from .train import load_checkpoint,predict
 from .metrics import metrics
 ROOT=Path(__file__).resolve().parents[1]
@@ -22,9 +22,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--device',default='cpu');args=p.parse_args()
     torch.set_num_threads(4)
     acid=ROOT/'.data/la-PBEh3c.npz';xtb=ROOT/'.data/la-GFN2xTB.npz'
-    with np.load(acid,allow_pickle=False) as a,np.load(xtb,allow_pickle=False) as b:
-        for key in ['mol_id','N','Z','y','split','center_index']:
-            if not np.array_equal(a[key],b[key]): raise ValueError(f'Geometry-source alignment differs: {key}')
+    verify_geometry_alignment(acid, xtb)
     out=ROOT/'reports/geometry_shift';out.mkdir(parents=True,exist_ok=True)
     dataset=Molecules(xtb)
     rows=[];exports={}

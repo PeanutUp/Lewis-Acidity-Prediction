@@ -177,14 +177,14 @@ cython_debug/
 outputs_vae/
 predictions/
 predictions_on_egnn_testset/
-dimenet/checkpoint
-dimenet/logs/
-dimenet/best/
-egnn/best_predictions_analysis/
-egnn/fia49k_full_converted/
-egnn/fia49k_new_converted/
-egnn/fia49k_new_logs/
-egnn/n_body_system/
+/legacy/dimenet/checkpoint
+/legacy/dimenet/logs/
+/legacy/dimenet/best/
+/legacy/egnn/best_predictions_analysis/
+/legacy/egnn/fia49k_full_converted/
+/legacy/egnn/fia49k_new_converted/
+/legacy/egnn/fia49k_new_logs/
+/legacy/egnn/n_body_system/
 logs/
 
 # Temporary and cache files
@@ -267,6 +267,7 @@ site/
 .data/
 runs/
 work/
+/outputs/
 *.joblib
 *.partial
 

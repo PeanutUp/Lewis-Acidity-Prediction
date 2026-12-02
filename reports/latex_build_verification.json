@@ -1,46 +1,59 @@
 {
-  "date": "2026-11-19",
+  "date": "2026-12-02",
   "documents": {
     "digital_discovery": {
-      "pages": 8,
-      "bytes": 186846,
-      "sha256": "bd0f4405223f8a4493f2901a3e3a433cbdf499e9f209eca5ecf8a2fe7ebe2b8c",
+      "pages": 5,
+      "bytes": 350962,
+      "sha256": "4c093dded9326ba6a3fd4e84ccc061e84ed71fe3386414a4cf7f070b4cf353f6",
       "missing_glyphs": 0,
       "undefined_references": 0,
-      "overfull_boxes": 0
+      "overfull_boxes": 0,
+      "figure_table_pages": {
+        "Architecture of the virtual fluoride probe model. A graph encoder describes the free acid, and the probe module gathers the atom features around each candidate direction. The weighted probe features supply a correction to the molecular FIA estimate. An aligned adduct supplies a direction target during training. At inference the model returns one FIA estimate and the highest-weight physical candidate. The schematic shows example probe locations around the acceptor.": 2,
+        "Local structure of a boron cage and a phosphorus cage before and after fluoride binding. The drawings identify the ligand framework, and the projected structures show the three original donors and the fluoride in the adduct. Structures were aligned on the donor vectors. Both molecules are training-set illustrations.": 3,
+        "SambVca maps of two selected positive held-out cases. Color indicates the height of the occupied ligand surface within 3.5 \u00c5 of the acceptor, viewed along the acceptor\u2013sulfur axis. Circles and stars mark the model and optimized-adduct directions projected at the same radius for each compound. The angle errors are calculated in three dimensions.": 3,
+        "Two tridentate As(III) macrocycles with comparable sums of the three C\u2013As\u2013C bond angles and different reference affinities. Structures are redrawn from FIA49k SMILES. The molecules illustrate variation in donor geometry and ligand electronics across the dataset.": 4,
+        "Joint direction and FIA prediction errors for the supervised ViSNet on the direction-scored main test. The dashed lines mark exploratory thresholds of 15\u00b0 and 20 kJ mol\u22121. P(III) acids are highlighted. The bar chart shows the fraction with large FIA error within each angle range.": 4
+      }
     },
     "digital_discovery_si": {
-      "pages": 13,
-      "bytes": 175508,
-      "sha256": "afd34c8202b15b01ac2fe65c755bb92d9e45849985c4f14876f86e6b9b648c5f",
+      "pages": 15,
+      "bytes": 670833,
+      "sha256": "496a7ada74c889f2475d14ae59a46172fa4221d6c938be5625c80c0156074490",
       "missing_glyphs": 0,
       "undefined_references": 0,
       "overfull_boxes": 0
     },
     "jcim": {
-      "pages": 13,
-      "bytes": 220779,
-      "sha256": "ca630cf8a435767c81b2ccd8db6fa02e0054199cf0455a484a4c6c5235501527",
+      "pages": 7,
+      "bytes": 389421,
+      "sha256": "e00f16ad3f99c9877eebb45217a0738fc8a14897f2924b2aff56fab472753135",
       "missing_glyphs": 0,
       "undefined_references": 0,
-      "overfull_boxes": 0
+      "overfull_boxes": 0,
+      "figure_table_pages": {
+        "Architecture of the virtual fluoride probe model. A graph encoder describes the free acid, and the probe module gathers the atom features around each candidate direction. The weighted probe features supply a correction to the molecular FIA estimate. An aligned adduct supplies a direction target during training. At inference the model returns one FIA estimate and the highest-weight physical candidate. The schematic shows example probe locations around the acceptor.": 3,
+        "Local structure of a boron cage and a phosphorus cage before and after fluoride binding. The drawings identify the ligand framework, and the projected structures show the three original donors and the fluoride in the adduct. Structures were aligned on the donor vectors. Both molecules are training-set illustrations.": 4,
+        "SambVca maps of two selected positive held-out cases. Color indicates the height of the occupied ligand surface within 3.5 \u00c5 of the acceptor, viewed along the acceptor\u2013sulfur axis. Circles and stars mark the model and optimized-adduct directions projected at the same radius for each compound. The angle errors are calculated in three dimensions.": 5,
+        "Two tridentate As(III) macrocycles with comparable sums of the three C\u2013As\u2013C bond angles and different reference affinities. Structures are redrawn from FIA49k SMILES. The molecules illustrate variation in donor geometry and ligand electronics across the dataset.": 6,
+        "Joint direction and FIA prediction errors for the supervised ViSNet on the direction-scored main test. The dashed lines mark exploratory thresholds of 15\u00b0 and 20 kJ mol\u22121. P(III) acids are highlighted. The bar chart shows the fraction with large FIA error within each angle range.": 7
+      }
     },
     "supporting_information": {
-      "pages": 13,
-      "bytes": 175450,
-      "sha256": "783ab611af87781414a395bf85c4935e736f3060262c3297c11b8a22be77d5f4",
+      "pages": 15,
+      "bytes": 670787,
+      "sha256": "e20c30099a0ea7a3262ec1a919bddb3dda0cfbbde27b572c0515793e46d1da00",
       "missing_glyphs": 0,
       "undefined_references": 0,
       "overfull_boxes": 0
     }
   },
   "main_figure_names": [
-    "representation_and_refinement",
-    "chemical_generalization",
-    "heldout_chemical_cases",
+    "probe_architecture",
     "constrained_coordination",
-    "method_corrections",
-    "geometry_disagreement"
+    "sambvca_steric_maps",
+    "arsenic_macrocycles",
+    "joint_direction_fia_errors"
   ],
-  "checks": "Shared prose, compiled PDFs, bylines, correspondence, data links, journal section titles, TOC page, figures, references, glyphs, TeX boxes and obsolete-draft narrative"
+  "checks": "Shared prose, four-sentence abstract, core claim, PDF titles, bylines, correspondence, data links, journal section titles, TOC, figure and table placement, references, glyphs, TeX boxes and obsolete-draft narrative"
 }

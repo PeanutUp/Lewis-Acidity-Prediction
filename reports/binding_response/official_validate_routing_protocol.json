@@ -1,0 +1,18 @@
+{
+  "split": "validate",
+  "estimator": {
+    "max_iter": 120,
+    "learning_rate": 0.06,
+    "l2_regularization": 4.0,
+    "max_leaf_nodes": 9,
+    "min_samples_leaf": 75,
+    "random_state": 20261201
+  },
+  "always_free_acid": 9.741007108429454,
+  "always_refine": 3.3017162928493673,
+  "optimization": "Rank by predicted reduction in absolute error at a fixed fraction",
+  "learning": "Validation labels; scaffold-group cross-fit for validation reporting",
+  "evaluation": "Held-out test of the supplied partition; same number of refinements per policy",
+  "compute_budget": "Number of molecules requiring adduct calculations, not measured runtime",
+  "interval": "2000 paired scaffold-group bootstrap resamples with fixed decisions; Bonferroni coverage across the four shared budgets"
+}

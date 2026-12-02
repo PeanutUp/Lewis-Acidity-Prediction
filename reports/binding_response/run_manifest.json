@@ -1,0 +1,957 @@
+{
+  "sources": {
+    "lewis_acidity/data.py": "674db53b4986e700f01e0efa9fd747d576a59acb4f0936d32d072c4ba473b201",
+    "lewis_acidity/directional.py": "f608aa67c8fe6402e9d926118809e3d36506e9b698d944380240ecd94ac9bcdf",
+    "lewis_acidity/train.py": "82f48a379f0ccbe33ebf7bf4cd946987a8041de4589893701cef7f25303d4e1a",
+    "lewis_acidity/evaluate.py": "b6fd37326fb3a3fdcd473c9c202dc2bf3c1d5fefa3dbc8e89d9636fdc14d6017",
+    "lewis_acidity/binding_response.py": "9a511c388963ba714c65376a3ad2d332ddbff460356a648ff24c4916bfa425b3",
+    "lewis_acidity/binding_study.py": "657dff007f661d28dfd1fcafbb18f5071ee296a7c5c58819a8b77de13df3b713",
+    "lewis_acidity/binding_inputs.py": "029364dd1f8706c126e1e3a21526bf7e6ea604e1c2aafaa74801c7536f24e717",
+    "lewis_acidity/binding_triage.py": "642e735c62a3bb13b0238c4b2e4d941c583ad51f6e56775837a956e0ef6b7043"
+  },
+  "runs": {
+    "binding-control-s1": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-control-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "binding_supervision": "none",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s1/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": null,
+        "warm_start_sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "f667750cc374b7ae6106fa85d6cd9e5b749a39b1207c1546365c33968a70afb3",
+      "validation_mae": 10.457695872591932,
+      "best_epoch": 11,
+      "best_checkpoint": "runs/binding-control-s1/best.pt"
+    },
+    "binding-control-s2": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-control-s2",
+        "device": "cuda:0",
+        "seed": 2,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": false,
+        "binding_supervision": "none",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s2/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": null,
+        "warm_start_sha256": "77db6e01a31162307d6c72c414dd7857ed8bb00e6f0df7b24dcc6e6703d3697d",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "9bed63d33e78b4212ebead682b404a1c77c99bd2c3d42c3f36f804dcae775b33",
+      "validation_mae": 10.882570393952859,
+      "best_epoch": 12,
+      "best_checkpoint": "runs/binding-control-s2/best.pt"
+    },
+    "binding-control-s3": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-control-s3",
+        "device": "cuda:0",
+        "seed": 3,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": false,
+        "binding_supervision": "none",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s3/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": null,
+        "warm_start_sha256": "eaaa81c8320a6901aafc058a62675ae7d6d0248fb4ca7352d3a957b88d8f0cea",
+        "selection": "minimum validation MAE for the supplied split; test scoring is separate",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "6c49c311def3ee1b1b020443291a4277cb1072d67bc5d1030c418d0da769147b",
+      "validation_mae": 10.654845285817498,
+      "best_epoch": 6,
+      "best_checkpoint": "runs/binding-control-s3/best.pt"
+    },
+    "binding-geometry-s1": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-geometry-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "binding_supervision": "geometry",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s1/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance"
+          ],
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "mean": [
+            0.44043441836118197,
+            0.11477513015418095,
+            1.0474586832045438
+          ],
+          "scale": [
+            0.24851663390106526,
+            0.09148508821083502,
+            0.068554645533217
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "6853982cd7569875aa2ee613e684536fbef0ef45333ea05e8cbbbced3b8c59e7",
+      "validation_mae": 10.479079933204645,
+      "best_epoch": 9,
+      "best_checkpoint": "runs/binding-geometry-s1/best.pt"
+    },
+    "binding-geometry-s2": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-geometry-s2",
+        "device": "cuda:0",
+        "seed": 2,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": false,
+        "binding_supervision": "geometry",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s2/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance"
+          ],
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "mean": [
+            0.44043441836118197,
+            0.11477513015418095,
+            1.0474586832045438
+          ],
+          "scale": [
+            0.24851663390106526,
+            0.09148508821083502,
+            0.068554645533217
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "77db6e01a31162307d6c72c414dd7857ed8bb00e6f0df7b24dcc6e6703d3697d",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "e44c2d7a6df151fa77989404a6ba26d3f8e13bffdf1acc4464d13bdc91643c31",
+      "validation_mae": 10.94770465900414,
+      "best_epoch": 10,
+      "best_checkpoint": "runs/binding-geometry-s2/best.pt"
+    },
+    "binding-geometry-s3": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-geometry-s3",
+        "device": "cuda:0",
+        "seed": 3,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": false,
+        "binding_supervision": "geometry",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s3/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance"
+          ],
+          "indices": [
+            0,
+            1,
+            2
+          ],
+          "mean": [
+            0.44043441836118197,
+            0.11477513015418095,
+            1.0474586832045438
+          ],
+          "scale": [
+            0.24851663390106526,
+            0.09148508821083502,
+            0.068554645533217
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "eaaa81c8320a6901aafc058a62675ae7d6d0248fb4ca7352d3a957b88d8f0cea",
+        "selection": "minimum validation MAE for the supplied split; test scoring is separate",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "e6f2cd322aaf180dbf704e40725b4cc86df285592015ffcedab618f2d445ea4b",
+      "validation_mae": 10.680550249282538,
+      "best_epoch": 10,
+      "best_checkpoint": "runs/binding-geometry-s3/best.pt"
+    },
+    "binding-both-s1": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-both-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "binding_supervision": "both",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s1/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance",
+            "fia_gas-PBEh3c"
+          ],
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mean": [
+            0.44043441836118197,
+            0.11477513015418095,
+            1.0474586832045438,
+            284.41954866052396
+          ],
+          "scale": [
+            0.24851663390106526,
+            0.09148508821083502,
+            0.068554645533217,
+            85.27434323143308
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e",
+            "energy": "ec7120770184d0879b7e077343901ad88921baea1b087133adb7df8f136e411d"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "5d084d8302f1a658504d3ceee9773f3b3fca379155c1f38e3483c1484844c65b",
+      "validation_mae": 10.462740357203783,
+      "best_epoch": 11,
+      "best_checkpoint": "runs/binding-both-s1/best.pt"
+    },
+    "binding-both-s2": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-both-s2",
+        "device": "cuda:0",
+        "seed": 2,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": false,
+        "binding_supervision": "both",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s2/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance",
+            "fia_gas-PBEh3c"
+          ],
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mean": [
+            0.44043441836118197,
+            0.11477513015418095,
+            1.0474586832045438,
+            284.41954866052396
+          ],
+          "scale": [
+            0.24851663390106526,
+            0.09148508821083502,
+            0.068554645533217,
+            85.27434323143308
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e",
+            "energy": "ec7120770184d0879b7e077343901ad88921baea1b087133adb7df8f136e411d"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "77db6e01a31162307d6c72c414dd7857ed8bb00e6f0df7b24dcc6e6703d3697d",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "737588320652cd53ee6cc55efc611be067dd3b6a6b29d23be39ba18a03682b0c",
+      "validation_mae": 10.872794915362608,
+      "best_epoch": 11,
+      "best_checkpoint": "runs/binding-both-s2/best.pt"
+    },
+    "binding-both-s3": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-both-s3",
+        "device": "cuda:0",
+        "seed": 3,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": false,
+        "binding_supervision": "both",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s3/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance",
+            "fia_gas-PBEh3c"
+          ],
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mean": [
+            0.44043441836118197,
+            0.11477513015418095,
+            1.0474586832045438,
+            284.41954866052396
+          ],
+          "scale": [
+            0.24851663390106526,
+            0.09148508821083502,
+            0.068554645533217,
+            85.27434323143308
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e",
+            "energy": "ec7120770184d0879b7e077343901ad88921baea1b087133adb7df8f136e411d"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "eaaa81c8320a6901aafc058a62675ae7d6d0248fb4ca7352d3a957b88d8f0cea",
+        "selection": "minimum validation MAE for the supplied split; test scoring is separate",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "49dbe7a56e37cd39f0eec966e717786ece43f94d6b3d90b5459070b471e217c8",
+      "validation_mae": 10.63178652025192,
+      "best_epoch": 3,
+      "best_checkpoint": "runs/binding-both-s3/best.pt"
+    },
+    "binding-energy-s1": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-energy-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": false,
+        "binding_supervision": "energy",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s1/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2003211,
+        "binding_targets": {
+          "columns": [
+            "fia_gas-PBEh3c"
+          ],
+          "indices": [
+            3
+          ],
+          "mean": [
+            284.41954866052396
+          ],
+          "scale": [
+            85.27434323143308
+          ],
+          "sources": {
+            "energy": "ec7120770184d0879b7e077343901ad88921baea1b087133adb7df8f136e411d"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6",
+        "selection": "minimum validation MAE for the supplied split; test scoring is separate",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "decf2517cf5691832bb5409e3906433b6b35c11c462d78ffee60181670b30a11",
+      "validation_mae": 10.463653308360037,
+      "best_epoch": 12,
+      "best_checkpoint": "runs/binding-energy-s1/best.pt"
+    },
+    "binding-center-control-s1": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-center-control-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": true,
+        "binding_supervision": "none",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s1/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2005643,
+        "binding_targets": null,
+        "warm_start_sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "af09f14dbfbdcf5a4d2b1fe8f0e173bc322183120931253f9f50533ba37b2136",
+      "validation_mae": 10.484509812850746,
+      "best_epoch": 9,
+      "best_checkpoint": "runs/binding-center-control-s1/best.pt"
+    },
+    "binding-center-both-s1": {
+      "config": {
+        "data": ".data/la-PBEh3c.npz",
+        "output": "runs/binding-center-both-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": true,
+        "binding_supervision": "both",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": "runs/dimenet-s1/best.pt",
+        "epochs": 12,
+        "batch_size": 32,
+        "lr": 0.0002,
+        "workers": 2,
+        "patience": 25,
+        "threads": 4,
+        "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+        "mean": 307.3662962856721,
+        "scale": 76.22188963068567,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2005643,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance",
+            "fia_gas-PBEh3c"
+          ],
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mean": [
+            0.44043441836118197,
+            0.11477513015418095,
+            1.0474586832045438,
+            284.41954866052396
+          ],
+          "scale": [
+            0.24851663390106526,
+            0.09148508821083502,
+            0.068554645533217,
+            85.27434323143308
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e",
+            "energy": "ec7120770184d0879b7e077343901ad88921baea1b087133adb7df8f136e411d"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6",
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6732,
+        "test_2": 1200,
+        "test_3": 763,
+        "test_4": 911,
+        "test_5": 15,
+        "test_6": 31,
+        "train": 32333,
+        "validate": 7001
+      },
+      "checkpoint_sha256": "ce7c7cbc379a3b1dcf67d94af74772ded131ef57f77f434351743b63c6cbe0bf",
+      "validation_mae": 10.500861448111696,
+      "best_epoch": 4,
+      "best_checkpoint": "runs/binding-center-both-s1/best.pt"
+    },
+    "binding-scaffold-control-s1": {
+      "config": {
+        "data": ".data/scaffold-PBEh3c.npz",
+        "output": "runs/binding-scaffold-control-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": true,
+        "binding_supervision": "none",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": null,
+        "epochs": 32,
+        "batch_size": 32,
+        "lr": 0.001,
+        "workers": 1,
+        "patience": 25,
+        "threads": 3,
+        "data_sha256": "acf7dc98f985078fc82718099cd7937db3f66ba1711226fd1f86e23824e8c536",
+        "mean": 308.01800978914764,
+        "scale": 76.29547354154133,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2005643,
+        "binding_targets": null,
+        "warm_start_sha256": null,
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6227,
+        "train": 33460,
+        "validate": 6379
+      },
+      "checkpoint_sha256": "687e905d4b06e58773d957fd3c122a786e27367d6f5373dbdec92743991c4620",
+      "validation_mae": 12.875240718819427,
+      "best_epoch": 25,
+      "best_checkpoint": "runs/binding-scaffold-control-s1/best.pt"
+    },
+    "binding-scaffold-both-s1": {
+      "config": {
+        "data": ".data/scaffold-PBEh3c.npz",
+        "output": "runs/binding-scaffold-both-s1",
+        "device": "cuda:0",
+        "seed": 1,
+        "hidden": 128,
+        "layers": 4,
+        "kind": "dimenet",
+        "readout": "sum",
+        "cutoff": 5.0,
+        "no_geometry": false,
+        "features": "none",
+        "binding_readout": true,
+        "center_messages": true,
+        "binding_supervision": "both",
+        "binding_weight": 0.2,
+        "response_geometry": "reports/geometry_diagnostics.csv",
+        "warm_start": null,
+        "epochs": 32,
+        "batch_size": 32,
+        "lr": 0.001,
+        "workers": 1,
+        "patience": 25,
+        "threads": 3,
+        "data_sha256": "acf7dc98f985078fc82718099cd7937db3f66ba1711226fd1f86e23824e8c536",
+        "mean": 308.01800978914764,
+        "scale": 76.29547354154133,
+        "torch": "2.6.0+cu124",
+        "numpy": "1.26.4",
+        "parameters": 2005643,
+        "binding_targets": {
+          "columns": [
+            "heavy_pair_distance_rms_change",
+            "center_near_distance_rms_change",
+            "added_f_distance",
+            "fia_gas-PBEh3c"
+          ],
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "mean": [
+            0.4394549628581398,
+            0.11542439761941067,
+            1.0473893348627106,
+            285.1317963543577
+          ],
+          "scale": [
+            0.2452808248397232,
+            0.09082911150294558,
+            0.06892102309658729,
+            85.45183625375944
+          ],
+          "sources": {
+            "geometry": "e5edff7e9050552fbc61018af3fcd37e63626055c31449264acc4b36ccdd6d4e",
+            "energy": "ec7120770184d0879b7e077343901ad88921baea1b087133adb7df8f136e411d"
+          },
+          "transform": "log1p for geometry; identity for energy"
+        },
+        "warm_start_sha256": null,
+        "selection": "minimum official validation MAE; no test evaluation during training",
+        "determinism": "seeded RNGs; CUDA index_add may have nondeterministic rounding"
+      },
+      "counts": {
+        "test": 6227,
+        "train": 33460,
+        "validate": 6379
+      },
+      "checkpoint_sha256": "66407e0f7dc1adae322b345e73c84a4a87c5bb82bf5eb2155ab62ae37ee2cdba",
+      "validation_mae": 13.45325896470482,
+      "best_epoch": 29,
+      "best_checkpoint": "runs/binding-scaffold-both-s1/best.pt"
+    }
+  }
+}

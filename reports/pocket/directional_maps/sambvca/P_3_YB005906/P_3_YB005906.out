@@ -1,0 +1,209 @@
+
+ ---------------------------------------------------
+ |                                                 |
+ |              S A M B V C A  2.1                 |
+ |                                                 |
+ |              Release 29-06-2019                 |
+ |                                                 |
+ |       Molecular Buried Volume Calculator        |
+ |                                                 |
+ |  http://www.molnac.unisa.it/OM-tools/SambVca    |
+ |                                                 |
+ |  L. Cavallo & Z. Cao  Email: lcavallo@unisa.it  |
+ |                                                 |
+ ---------------------------------------------------
+
+Checking: No. of atoms to be removed :                     1
+Checking: Atoms to be removed :
+    1
+Checking: No. of atoms defining the sphere center :        1
+Checking: Atoms defining the sphere center :
+    1
+Checking : No. of atoms defining the Z-axis :              1
+    5
+Checking : No. of atoms defining the XZ-plane :            1
+    6
+ Checking: Vbur sphere radius :            3.500
+ Checking: Displacement from origin :      0.000
+ Checking: Bin width :                     0.100
+ Checking: Removing H atoms
+ Checking: Outputting steric map
+ Checking: No. of atom types in your database :         103
+ Checking: Atom labels and radius in the database :
+H    1.280
+HE   1.640
+LI   2.130
+BE   1.790
+B    2.250
+C    1.990
+N    1.810
+O    1.780
+F    1.720
+NE   1.800
+NA   2.660
+MG   2.020
+AL   2.150
+SI   2.460
+P    2.110
+S    2.110
+CL   2.050
+AR   2.200
+K    3.220
+CA   2.700
+SC   2.520
+TI   2.470
+V    2.420
+CR   2.410
+MN   2.400
+FE   2.390
+CO   2.340
+NI   1.910
+CU   1.640
+ZN   1.630
+GA   2.190
+GE   2.470
+AS   2.160
+SE   2.220
+BR   2.160
+KR   2.360
+RB   3.550
+SR   2.910
+Y    2.710
+ZR   2.610
+NB   2.550
+MO   2.540
+TC   2.530
+RU   2.490
+RH   2.460
+PD   1.910
+AG   2.010
+CD   1.850
+IN   2.260
+SN   2.540
+SB   2.410
+TE   2.410
+I    2.320
+XE   2.530
+CS   4.010
+BA   3.140
+LA   2.840
+CE   2.830
+PR   2.810
+ND   2.800
+PM   2.780
+SM   2.760
+EU   2.750
+GD   2.740
+TB   2.730
+DY   2.700
+HO   2.690
+ER   2.680
+TM   2.660
+YB   2.640
+LU   2.620
+HF   2.610
+TA   2.600
+W    2.550
+RE   2.530
+OS   2.530
+IR   2.490
+PT   2.010
+AU   1.940
+HG   1.810
+TL   2.290
+PB   2.360
+BI   2.420
+PO   2.300
+AT   2.360
+RN   2.570
+FR   4.070
+RA   3.310
+AC   2.890
+TH   2.870
+PA   2.840
+U    2.180
+NP   2.800
+PU   2.840
+AM   2.850
+CM   2.870
+BK   2.850
+CF   2.870
+ES   2.870
+FM   2.870
+M    2.880
+NO   2.880
+LR   2.880
+
+Checking: No. of atoms of input frame :                   14
+
+Checking: Coordinates of input frame :
+P       0.55154  -0.33865  -1.05309
+C      -0.71345  -1.51427  -0.31934
+O      -1.15776  -0.98263   0.89471
+C      -1.66360   0.29255   0.75400
+S      -0.60985   1.29754  -0.41978
+C       1.83183  -0.48760   0.23720
+C       2.15563   0.41708   1.15069
+H      -1.52690  -1.64215  -1.04537
+H      -0.26730  -2.48929  -0.12033
+H      -2.67170   0.30173   0.32641
+H      -1.67291   0.76971   1.73244
+H       2.42377  -1.39705   0.15906
+H       2.98318   0.25818   1.82970
+H       1.61002   1.34726   1.24810
+
+Results: Coordinates of rotated frame :
+          14
+P_3_YB005906
+P       0.00000   0.00000   0.00000
+C      -0.27976   1.85537  -0.00489
+O       0.48974   2.41489  -1.02900
+C       0.21550   1.85153  -2.25748
+S      -0.00000  -0.00000  -2.10405
+C       1.77135   0.00000   0.43415
+C       2.79073  -0.28114  -0.36559
+H      -1.35369   2.04160  -0.13593
+H       0.03815   2.29812   0.93967
+H      -0.71878   2.22191  -2.69237
+H       1.04575   2.06590  -2.92819
+H       1.95957   0.17295   1.49163
+H       3.80468  -0.32227   0.01039
+H       2.64740  -0.48440  -1.41942
+
+Results : Volumes in Angs^3
+
+       N of voxels examined :          179579
+       Volume of voxel      :       0.0010000
+
+
+   V Free    V Buried   V Total   V Exact
+      84.1      95.4     179.4     179.6
+
+    Buried volume =      95.36 Angs^3
+
+   %V Free   %V Buried  % V Tot/V Ex
+      46.9      53.1      99.9
+
+    The %V Bur of the molecule is:     53.1
+
+                 Quadrants analysis
+ Quadrant     V f     V b     V t    %V f    %V b
+ SW          36.2     8.7    44.9    80.7    19.3
+ NW          19.2    25.6    44.9    42.9    57.1
+ NE           9.4    35.4    44.9    21.0    79.0
+ SE          19.2    25.6    44.9    42.8    57.2
+
+                   Octants analysis
+ Octant       V f      V b    V t    %V f    %V b
+ SW-z        13.9     8.5    22.4    62.1    37.9
+ NW-z         6.1    16.3    22.4    27.4    72.6
+ NE-z         1.3    21.1    22.4     6.0    94.0
+ SE-z         7.2    15.2    22.4    32.3    67.7
+ SW+z        22.3     0.2    22.4    99.3     0.7
+ NW+z        13.1     9.3    22.4    58.4    41.6
+ NE+z         8.1    14.4    22.4    36.0    64.0
+ SE+z        12.0    10.5    22.4    53.4    46.6
+
+  No. of frames analyzed :            1
+
+ Normal termination

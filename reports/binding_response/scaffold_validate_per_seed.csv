@@ -1,0 +1,9 @@
+arm,member,cohort,n,mae
+control,1,overall,6379,12.87479698572814
+control,1,denticity:tri,1671,16.51902246433419
+control,1,center:P(III),225,22.128503675990636
+control,1,high displacement,652,16.206074915730618
+both,1,overall,6379,13.453953588853057
+both,1,denticity:tri,1671,17.95548870787387
+both,1,center:P(III),225,21.53587153946981
+both,1,high displacement,652,15.742107150349138

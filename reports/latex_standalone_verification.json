@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "documents": {
+    "Digital_Discovery/main": {
+      "pages": 5,
+      "matches_delivered_pdf_text": true,
+      "undefined_references": 0,
+      "missing_glyphs": 0,
+      "overfull_boxes": 0
+    },
+    "Digital_Discovery/supplement": {
+      "pages": 15,
+      "matches_delivered_pdf_text": true,
+      "undefined_references": 0,
+      "missing_glyphs": 0,
+      "overfull_boxes": 0
+    },
+    "JCIM/main": {
+      "pages": 7,
+      "matches_delivered_pdf_text": true,
+      "undefined_references": 0,
+      "missing_glyphs": 0,
+      "overfull_boxes": 0
+    },
+    "JCIM/supplement": {
+      "pages": 15,
+      "matches_delivered_pdf_text": true,
+      "undefined_references": 0,
+      "missing_glyphs": 0,
+      "overfull_boxes": 0
+    }
+  },
+  "includes_editable_architecture_svg": true,
+  "architecture_svg_sha256": "6a20ce36f846581d2a8c76d3e01528c82028bdd10bb09199700abb2fc7628331"
+}

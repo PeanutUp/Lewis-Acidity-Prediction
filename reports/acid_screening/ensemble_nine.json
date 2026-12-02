@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "selected": "global",
+  "validation_group_cv_mae": {
+    "reference": 9.741007108429454,
+    "global": 9.522260831177503,
+    "acceptor_element": 9.53285555744007
+  },
+  "models": [
+    {
+      "path": "../../runs/dimenet-s1/best.pt",
+      "sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6"
+    },
+    {
+      "path": "../../runs/dimenet-s2/best.pt",
+      "sha256": "77db6e01a31162307d6c72c414dd7857ed8bb00e6f0df7b24dcc6e6703d3697d"
+    },
+    {
+      "path": "../../runs/dimenet-s3/best.pt",
+      "sha256": "eaaa81c8320a6901aafc058a62675ae7d6d0248fb4ca7352d3a957b88d8f0cea"
+    },
+    {
+      "path": "../../runs/egnn-sum-s1/best.pt",
+      "sha256": "248380a3b92e023afac2b1cc02bdfafa8f700ef463f7b6c0b420d7992046f229"
+    },
+    {
+      "path": "../../runs/egnn-sum-s2/best.pt",
+      "sha256": "4ddfd72158f20e7532b67d198ca19ef49bce91eb9ceb2191d68caa6918599ab4"
+    },
+    {
+      "path": "../../runs/egnn-sum-s3/best.pt",
+      "sha256": "9932e08ea84a6e18c8eca8025450324f0ee97053357e9d965256b0491a612f18"
+    },
+    {
+      "path": "../../runs/radial-sum-s1/best.pt",
+      "sha256": "08c4d7c8e832b0110ada85f0e96862d35538c18a84a3c39f2be040c15500fc7a"
+    },
+    {
+      "path": "../../runs/radial-sum-s2/best.pt",
+      "sha256": "ce484604c3dac889c95326f3200f4e375af1c7c5ab30f8294a14d200a7e7021c"
+    },
+    {
+      "path": "../../runs/radial-sum-s3/best.pt",
+      "sha256": "41352f80d4403d723758f7bd074fb383b85db2bcc3079ffcb00eda9abb59b152"
+    }
+  ],
+  "weights": {
+    "default": [
+      0.23282674116846014,
+      0.23282674116846014,
+      0.23282674116846014,
+      0.06778010626313502,
+      0.06778010626313502,
+      0.06778010626313502,
+      0.03272648590173818,
+      0.03272648590173818,
+      0.03272648590173818
+    ],
+    "by_center": {}
+  },
+  "family_weights": {
+    "default": [
+      0.6984802235053804,
+      0.20334031878940506,
+      0.09817945770521452
+    ],
+    "by_center": {}
+  },
+  "families": {
+    "original": [
+      "../../runs/dimenet-s1",
+      "../../runs/dimenet-s2",
+      "../../runs/dimenet-s3"
+    ],
+    "egnn": [
+      "../../runs/egnn-sum-s1",
+      "../../runs/egnn-sum-s2",
+      "../../runs/egnn-sum-s3"
+    ],
+    "radial": [
+      "../../runs/radial-sum-s1",
+      "../../runs/radial-sum-s2",
+      "../../runs/radial-sum-s3"
+    ]
+  },
+  "data": "../../.data/la-PBEh3c.npz",
+  "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+  "scaffold_manifest": "../../reports/grouped_scaffold/manifest.csv"
+}

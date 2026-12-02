@@ -1,0 +1,10 @@
+cohort,n,removed,mean_absolute_prediction_change,mean_absolute_error_increase
+All main-test acids,6732,Highest weight,2.7357743,0.30876613
+All main-test acids,6732,Maximum clearance,1.1556505,0.114303
+All main-test acids,6732,Uniform random (expected),0.55040365,0.050743744
+P(III),219,Highest weight,4.136778,0.35143298
+P(III),219,Maximum clearance,1.0746433,0.20481479
+P(III),219,Uniform random (expected),1.0223722,0.10416011
+Tridentate,1875,Highest weight,3.4245431,0.39437732
+Tridentate,1875,Maximum clearance,1.9166372,0.3380262
+Tridentate,1875,Uniform random (expected),0.65601784,0.05292122

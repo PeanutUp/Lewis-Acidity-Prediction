@@ -14,7 +14,7 @@ import argparse
 from tqdm import tqdm
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from lewis_acidity.prepare import ATOMIC_NUMBER, SYMBOLS, parse_xyz
 
 def parse_xyz_content(xyz_content):

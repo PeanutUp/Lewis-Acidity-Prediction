@@ -12,3 +12,6 @@ Use `.pt.gz` checkpoints directly with `lewis_acidity.predict` or
 `lewis_acidity.evaluate`. The two `.joblib.gz` files contain the quantum-refinement
 HGB models, encoders and selected stage counts. They require lower-level FIA and
 have a different preparation cost from the geometry-only models.
+
+See [screening/](screening/) for the two frozen ensemble recipes and their
+geometry-specific inputs.

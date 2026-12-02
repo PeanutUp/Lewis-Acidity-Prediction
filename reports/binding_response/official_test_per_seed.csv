@@ -1,0 +1,49 @@
+arm,member,cohort,n,mae
+control,1,overall,6732,10.954431514931956
+control,1,denticity:tri,1875,14.503131288367262
+control,1,center:P(III),219,18.056883015530605
+control,1,high displacement,677,13.147001747789613
+control,2,overall,6732,11.561652196110654
+control,2,denticity:tri,1875,15.599077591717743
+control,2,center:P(III),219,18.744273436418414
+control,2,high displacement,677,13.897226539810505
+control,3,overall,6732,11.210699848898868
+control,3,denticity:tri,1875,14.90112949613904
+control,3,center:P(III),219,18.693609091741365
+control,3,high displacement,677,14.019361836621826
+original,1,overall,6732,10.993104151345614
+original,1,denticity:tri,1875,14.463298167805124
+original,1,center:P(III),219,18.285012294939126
+original,1,high displacement,677,13.23834052872108
+original,2,overall,6732,11.505795673168434
+original,2,denticity:tri,1875,15.522552477893978
+original,2,center:P(III),219,18.505110343602443
+original,2,high displacement,677,13.839664586662195
+original,3,overall,6732,11.11896633616005
+original,3,denticity:tri,1875,14.859234069695075
+original,3,center:P(III),219,18.584404003431118
+original,3,high displacement,677,13.798723285805924
+geometry,1,overall,6732,11.063973490658956
+geometry,1,denticity:tri,1875,14.666957392240315
+geometry,1,center:P(III),219,18.2902920425659
+geometry,1,high displacement,677,13.200796409653833
+geometry,2,overall,6732,11.623746031884593
+geometry,2,denticity:tri,1875,15.696702497886868
+geometry,2,center:P(III),219,18.642746421029006
+geometry,2,high displacement,677,14.056956238664984
+geometry,3,overall,6732,11.222130045253431
+geometry,3,denticity:tri,1875,14.961365144401046
+geometry,3,center:P(III),219,18.200012906317355
+geometry,3,high displacement,677,13.89747012765016
+both,1,overall,6732,10.971541947367097
+both,1,denticity:tri,1875,14.515278687373051
+both,1,center:P(III),219,18.06321863029216
+both,1,high displacement,677,13.268914807577545
+both,2,overall,6732,11.610724082256981
+both,2,denticity:tri,1875,15.606044348020854
+both,2,center:P(III),219,18.519176974668287
+both,2,high displacement,677,13.978850447117424
+both,3,overall,6732,11.264908821845546
+both,3,denticity:tri,1875,15.054957450454681
+both,3,center:P(III),219,18.63862415255881
+both,3,high displacement,677,13.982055157457411

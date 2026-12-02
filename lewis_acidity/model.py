@@ -22,6 +22,9 @@ def build_model(config):
     if config['kind'] == 'dimenet':
         from .directional import DirectionalNet
         return DirectionalNet(**config)
+    if config['kind'] == 'visnet':
+        from .vector_net import VectorNet
+        return VectorNet(**config)
     return AcidityNet(**config)
 
 

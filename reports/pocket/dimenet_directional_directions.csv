@@ -1,0 +1,10 @@
+cohort,method,n,total_split,median_angle_deg,within_45_deg
+all,learned_deg,4297,6732,88.47688,0.06818710728415174
+all,clearance_deg,4297,6732,70.83672,0.30370025599255296
+all,nearest_deg,4297,6732,7.0996485,1.0
+P(III),learned_deg,160,6732,88.906784,0.05
+P(III),clearance_deg,160,6732,61.83815,0.1125
+P(III),nearest_deg,160,6732,4.3222623,1.0
+tridentate,learned_deg,1217,6732,87.2768,0.11010682004930156
+tridentate,clearance_deg,1217,6732,56.273113,0.44124897288414133
+tridentate,nearest_deg,1217,6732,7.0948114,1.0

@@ -54,6 +54,20 @@ def projection(ra,rf,neighbors):
   if score>best_score:best_score=score;best=(basis,radius)
  return best
 
+
+def backbone_clearance(adduct_positions, atomic_numbers, donor_indices):
+ """Nearest non-donor heavy atom on the observed and opposite fluoride sides."""
+ center = adduct_positions[0]
+ fluoride = adduct_positions[-1]
+ opposite = 2 * center - fluoride
+ backbone = [i for i in range(1, len(atomic_numbers) - 1)
+             if atomic_numbers[i] != 1 and i not in donor_indices]
+ observed_distance = np.linalg.norm(adduct_positions[backbone] - fluoride, axis=1).min()
+ opposite_distance = np.linalg.norm(adduct_positions[backbone] - opposite, axis=1).min()
+ return dict(observed_backbone_distance_angstrom=float(observed_distance),
+             opposite_backbone_distance_angstrom=float(opposite_distance))
+
+
 def site(r,z,neighbors,x,y,w,h,fluoride=False,basis=None,radius=None):
  indices=[0]+list(neighbors)+([len(z)-1] if fluoride else [])
  points=r[indices]-r[0]
@@ -167,7 +181,8 @@ def main():
   parts += [label(x+300,650,f'First-shell angle sum: {angles(ra):.1f}° → {angles(rf):.1f}°',17,anchor='middle'),
    label(x+300,683,f'Center-shell distance change: {row.center_near_distance_rms_change:.3f} Å',17,anchor='middle'),
    label(x+300,716,f'Acceptor–F distance: {row.added_f_distance:.3f} Å',17,anchor='middle')]
-  diagnostics.append(dict(Compound=mid,acid_angle_sum=angles(ra),adduct_angle_sum=angles(rf),neighbor_indices=row.neighbor_indices))
+  diagnostics.append(dict(Compound=mid,acid_angle_sum=angles(ra),adduct_angle_sum=angles(rf),
+                          neighbor_indices=row.neighbor_indices,**backbone_clearance(rf,zf,neighbors)))
  svg_export('constrained_coordination',1200,750,parts)
  pd.DataFrame(diagnostics).to_csv(C/'coordination_cases.csv',index=False)
  print('Chemistry figures rebuilt',flush=True)

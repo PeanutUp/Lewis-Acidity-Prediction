@@ -10,7 +10,8 @@ threadpoolctl==3.8.0
 joblib==1.6.0
 pytest==9.2.0
 python-docx==1.2.0
-# Optional DimeNet++ comparison:
+# Directional DimeNet++ and ViSNet backbones:
 torch-geometric==2.6.1
+sympy==1.13.1
 # Binary torch-cluster, torch-scatter, torch-sparse wheels must match torch/CUDA.
 # See scripts/install_directional.sh and THIRD_PARTY.md.

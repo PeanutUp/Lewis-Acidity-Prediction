@@ -1,5 +1,6 @@
 {
-  "title": "Coordination Constraints and Information Content in Predicting Lewis Acidity",
+  "title": "Learning Directional Coordination Environments for Lewis Acidity Prediction",
+  "core_claim": "Free-acid geometry encodes a learnable fluoride coordination direction that can improve gas-phase FIA prediction.",
   "authors": [
     "Simin Huang",
     "Shenqi Zong",
@@ -15,7 +16,7 @@
     "department": "Department of Chemistry",
     "email": "sgzhang@tsinghua.edu.cn"
   },
-  "abstract": "Molecular geometry and electronic descriptors provide complementary routes to predicting the fluoride ion affinity (FIA) of Lewis acids, but their value depends on coordination constraints and the information available about binding. Across 48,986 FIA49k molecules, DimeNet++ achieves a main-test MAE of 11.21 ± 0.27 kJ mol−1 over three training seeds, with ensemble analysis showing the largest absolute gain over released connectivity predictions for tridentate ligand environments. P(III) compounds remain difficult across acid-geometry representations, whereas refinement of a PBEh-3c acid–fluoride calculation gives MAE 3.44 kJ mol−1 for this class and 3.29 kJ mol−1 overall, retaining 3.35 kJ mol−1 on held-out ligand-scaffold combinations. Paired molecular structures reveal a second, distinct sensitivity: the loss of accuracy upon changing geometry source is concentrated in acids whose optimized structures disagree, connecting chemical coordination, quantum refinement and structural provenance in the choice of an FIA prediction workflow.",
+  "abstract": "Gas-phase fluoride ion affinity (FIA) measures the enthalpy released when a Lewis acid binds fluoride, and screening large libraries calls for predictions from the free acid alone. We introduce virtual fluoride probes that sample the ligand environment around the acceptor and train a three-dimensional graph neural network to recognize the coordination direction found in optimized adducts. An ensemble incorporating this model achieves a mean absolute error of 9.85 kJ mol−1 on the FIA49k main test from a single free-acid geometry. Direction predictions agree with held-out adducts, and explicit binding calculations improve affinity estimates for difficult acids, including P(III) compounds whose coordination direction is already well predicted.",
   "blocks": [
     [
       "h",
@@ -24,19 +25,15 @@
     ],
     [
       "p",
-      "Fluoride ion affinity (FIA) measures the enthalpic stabilization accompanying fluoride binding to a Lewis acid. It provides a common scale for comparing hard Lewis acidity across the p-block and for identifying promising compounds for anion recognition and bond activation. Quantum-chemical FIA calculations describe both the free acid and its fluoride adduct, including changes in coordination and molecular geometry. [1,2] A predictor built from the free acid must infer this response to binding from the information contained in the unbound molecule."
+      "Fluoride ion affinity (FIA) measures the enthalpy released when a Lewis acid binds fluoride in the gas phase. [1,2] The ligands set the shape of the site that fluoride encounters. A bridge across a ring can crowd one side of the acceptor, and a tether can hold several donors at characteristic angles. Substituents can also change the electronic environment at the acceptor through the ligand framework. Both the structure of the free acid and the relaxation of the adduct contribute to the affinity. [3,17]"
     ],
     [
       "p",
-      "Several complementary approaches have made this task accessible to machine learning. Sigmund and co-workers introduced FIA49k and FIA-GNN, establishing broad prediction from molecular connectivity across 13 accepting elements. [1] Fenogli and co-workers used chemically informed and substituent-based descriptors to obtain accurate, interpretable predictions for 594 boron Lewis acids distributed over four scaffold families. [3] Their analysis connected substituent position and electronic demand to molecular design. More recently, Mahdian and co-workers quantified the dependence of borane affinity on the probe base, using 3,927 adduct free energies for five bases. [10] Together these studies establish the utility of both broad chemical coverage and focused structure–property analysis. The additional contribution of a resolved three-dimensional acid structure remains an important question, particularly for multidentate ligand frameworks that constrain the accepting center."
+      "FIA-GNN showed that much of this property can be predicted from molecular connectivity. [1] Three-dimensional graphs add distances between atoms that may be far apart along the bonds and describe how donors surround an acceptor. [4,5,20] Examples from chemical prediction show that the value of extra structural or quantum information depends on the property, and that auxiliary targets can guide a model toward chemically meaningful predictions. [21,22]"
     ],
     [
       "p",
-      "Coordination geometry offers a chemical basis for investigating this contribution. Studies of pnictogen pincer compounds show that ligand framework, accepting-center geometry and electronic delocalization jointly affect FIA. [17] Geometric neural networks encode these features through distance filters, equivariant feature messages or directional message passing. [4–6] A second route retains the binding information in a lower-level quantum calculation and learns a correction to a higher-level reference. This Δ-learning principle is well established [7] and has recently been applied to proton affinities using PM7 electronic quantities and cheminformatics descriptors. [16] For Lewis acidity, these two routes ask distinct questions: how accurately binding can be inferred from the acid, and how accurately an existing binding calculation can be refined."
-    ],
-    [
-      "p",
-      "Here we investigate these questions across FIA49k with repeated geometric-model training, electronic-descriptor controls and a separate holdout of ligand-scaffold combinations. Chemical analysis examines the gain from geometry by ligand denticity, the persistent difficulty of P(III), and molecular reorganization in constrained frameworks. Matched-ligand comparisons resolve central-element dependence in the quantum correction. Finally, paired PBEh-3c and GFN2-xTB structures distinguish the chemical difficulty of a molecule from sensitivity to the geometry-generation protocol. These analyses provide a chemical account of where structural learning helps and where explicit acid–adduct information becomes particularly useful."
+      "For FIA screening, the free-acid structure is available before the position of fluoride is known. We represent this missing interaction partner with virtual probes around the acceptor. Optimized adducts teach the network how to weight the candidate directions, and the fitted model predicts both FIA and a coordination direction from the free acid. We first examine prediction across coordination environments, then test what the probes learn, and finally ask what an explicit binding calculation adds when the coordination direction is already well predicted."
     ],
     [
       "h",
@@ -46,62 +43,59 @@
     [
       "h",
       2,
-      "FIA targets and structural partitions"
+      "Dataset and problem formulation"
     ],
     [
       "p",
-      "The target is gas-phase FIA from FIA49k, recorded as fia_gas-DSDBLYP and expressed in kJ mol−1. The reference uses RI-DSD-BLYP-D3(BJ)/def2-QZVPP single-point energies on PBEh-3c structures, with the published thermochemical and anchoring conventions. [1,11] Targets, optimized geometries and released FIA-GNN predictions were obtained from versioned Figshare archives. [11–13] Each geometric predictor receives one PBEh-3c structure of the unbound acid."
-    ],
-    [
-      "p",
-      "The official partition contains 32,333 training and 7,001 validation molecules. Six test groups are evaluated separately: the main FIA44k test (6,732 molecules), CSD compounds (1,200), bimacrocycles (763), four-membered-ring compounds (911), phase-transfer catalysts (15) and additional catalysts (31). All molecules are retained, and predictions are aligned by identifier and reference target. The CSD source contributes compounds to training, validation and test; the two small catalyst groups provide case-based evaluations."
-    ],
-    [
-      "p",
-      "A secondary partition groups the 46,066-molecule training, validation and main-test pool by ligand structure. The accepting center is removed from the grouping key. Cyclic ligands are represented by generic Bemis–Murcko scaffolds and acyclic ligands by generic full graphs. The sorted multiset of ligand representations defines a group, assigned by a fixed-seed hash with nominal training/validation/test probabilities of 0.70/0.15/0.15. The resulting 33,460/6,379/6,227 molecules form 12,448 groups. Complete scaffold combinations are held out; individual components can recur in different combinations. Models on this partition are independently fitted. An exact complete-ligand-set partition is also documented in the SI."
+      "We used the gas-phase FIA49k reference affinities, calculated at RI-DSD-BLYP-D3(BJ)/def2-QZVPP on optimized PBEh-3c structures. [1,11,12] Each direct prediction takes one optimized structure of the free acid, its atom types and the index of the fluoride acceptor. The official main test measures performance on 6,732 acids. Five further test sets cover crystallographic structures, ring-constrained molecules and published catalysts. We aligned the released FIA-GNN predictions to the same molecules and target values. [13] A subset of the official test contains complete ligand-scaffold combinations absent from training and validation. The Supporting Information also describes a separate split by ligand-scaffold combination."
     ],
     [
       "h",
       2,
-      "Molecular representations and learning"
+      "Acceptor-centered virtual fluoride probes"
     ],
     [
       "p",
-      "Geometric models use trainable atomic-number embeddings and 5.0 Å radius graphs. The radial-filter model contains four width-128 interaction layers, 32 Gaussian radial functions and a cosine cutoff envelope. [6] Sum pooling is compared with a readout concatenating the accepting-center, mean and sum representations. The accepting center follows the archive’s first-atom convention, verified against the recorded element. The EGNN feature-message baseline has seven residual layers of width 128 and fixed input coordinates, following the upstream QM9 implementation. [4] DimeNet++ has four interaction blocks, hidden width 128, interaction width 64, seven spherical and six radial basis functions, and a neighbor cap of 118. [5] Full configurations accompany the frozen checkpoints."
+      "Figure 1 follows a free acid through the model. Starting at the acceptor, we use vectors to nearby donors and their opposites, normals to pairs of donor vectors, and a vector opposite to the mean donor direction as candidate orientations. A virtual fluoride probe sits at a fixed radius along each candidate. The radius is 1.22 times the sum of the acceptor and fluoride covalent radii. A probe therefore samples the ligand atoms that would surround fluoride on that side of the acceptor."
+    ],
+    [
+      "figure",
+      "probe_architecture",
+      "Figure 1. Architecture of the virtual fluoride probe model. A graph encoder describes the free acid, and the probe module gathers the atom features around each candidate direction. The weighted probe features supply a correction to the molecular FIA estimate. An aligned adduct supplies a direction target during training. At inference the model returns one FIA estimate and the highest-weight physical candidate. The schematic shows example probe locations around the acceptor."
     ],
     [
       "p",
-      "Each neural model is initialized from scratch and trained with AdamW, normalized L1 loss, learning rate 0.001 and weight decay 10−6. Learning rates are reduced after eight epochs without validation improvement. Training ends at 100 epochs or after 25 epochs without improvement, with batch size 64, or 32 for DimeNet++. The checkpoint minimizing validation MAE is selected for each of three random seeds. All target normalization and feature preprocessing use training molecules."
-    ],
-    [
-      "p",
-      "An acid-QM extension combines the geometric representation with PBEh-3c Mulliken and Löwdin center charges, dipole magnitude, electrophilicity, HOMO and LUMO energies, together with four numerical metadata fields. Composition controls use the radial architecture with zero pair distances on complete graphs, with and without these global quantities. Classical controls use histogram-based gradient boosting (HGB) on metadata, 190 varying RDKit 2D descriptors, acid electronic quantities or their combinations. [14,15] Metadata describe the accepting element, oxidation state, period, group, ligand count and denticity. HGB uses learning rate 0.05, at most 31 leaves and L2 regularization 1; stages 100, 400 and 1,000 are compared on validation MAE. Released FIA-GNN predictions provide the published connectivity reference, preserving its original optimization procedure. [13]"
+      "A ViSNet encoder gives every atom scalar and vector features. [20] For each probe, we collect the scalar features in smooth shells around the virtual fluoride and project the acceptor vectors along the probe direction. A small network scores the resulting contexts. Their normalized weights determine how much each context contributes to a correction to the whole-molecule prediction. The most highly weighted physical candidate gives the predicted direction. This construction keeps the FIA estimate invariant to rotation and lets the predicted direction rotate with the molecular coordinates."
     ],
     [
       "h",
       2,
-      "Quantum refinement and chemical diagnostics"
+      "Adduct-guided representation learning"
     ],
     [
       "p",
-      "Quantum refinement learns the difference between reference and PBEh-3c FIA:"
-    ],
-    [
-      "equation",
-      "\\widehat{\\mathrm{FIA}}_{\\mathrm{DSD}}=\\mathrm{FIA}_{\\mathrm{PBEh\\text{-}3c}}+f_{\\theta}(\\mathbf{x}).",
-      "FIA_hat(DSD) = FIA(PBEh-3c) + fθ(x)."
+      "The optimized free acid and adduct can have different orientations in their coordinate files. We place their acceptors at the origin and find a rigid rotation that aligns corresponding atoms, with the greatest weight on the donor shell. The acceptor-to-fluoride vector of the aligned adduct defines the reference direction. During training, candidates nearer to this direction receive more weight in an auxiliary cross-entropy loss. The FIA loss is the absolute error on the normalized affinity."
     ],
     [
       "p",
-      "The HGB correction uses lower-level FIA, metadata, RDKit descriptors and acid electronic quantities. Controls include raw PBEh-3c FIA, a global mean correction, center-class mean corrections and a metadata-based HGB correction, with the same validation stage budget. The lower-level FIA requires calculations of both acid and fluoride adduct. Accordingly, performance is reported separately for acid-based prediction and adduct-assisted refinement."
+      "Direction supervision uses training molecules that pass checks on donor alignment and acceptor-to-fluoride distance. We apply the same checks to the direction evaluation on held-out molecules. FIA is available and scored for the full test set. This separates the goal of predicting a binding enthalpy from the auxiliary task of recovering the direction in a relaxed adduct."
+    ],
+    [
+      "h",
+      2,
+      "Evaluation and quantum-assisted refinement"
     ],
     [
       "p",
-      "MAE, RMSE, signed error and pooled R² use identical target vectors. Neural results comprise mean MAE and sample SD over seeds, together with separately evaluated unweighted prediction ensembles. Paired bootstrap intervals use 2,000 molecule resamples stratified by central-atom class, conditional on the fitted weights. Exploratory chemical diagnostics use frozen predictions. Ligand denticity follows the released metadata; geometric-displacement bins use training-set percentiles. Central first-shell atoms are assigned by nearest distance within each element count recorded in the binding metadata. For three-coordinate centers, the sum of the three interligand angles describes local geometry. Assigned bond lengths, neighbor indices and all class-level results are exported."
+      "We compare three probe variants on the same ViSNet backbone and training seed. The isotropic control removes the angular dependence of the probe distances and vector features. The directional variant keeps it, and the supervised variant additionally learns from the aligned fluoride direction. The six-member screening ensemble combines three DimeNet++ models, two EGNN models and the supervised ViSNet. Its nonnegative weights are selected using validation predictions with ligand-scaffold grouping. [4,5,20]"
     ],
     [
       "p",
-      "Paired acid/adduct structures are checked for atom-count and element-order correspondence, with the added fluoride at the final position. Heavy-atom pair-distance RMS changes describe binding-induced structural displacement. Center-shell RMS changes use acid heavy atoms within 2.7 Å of the center. These structural diagnostics have units of length; energetic deformation requires a separate energy decomposition. Matched-ligand method comparisons use training records averaged within each canonical ligand-set/center-class cell. Geometry-source sensitivity uses frozen PBEh-trained radial models supplied with GFN2-xTB acid structures, recalculating radius graphs while retaining identities and targets. Each molecule contributes one optimized structure per source."
+      "For the direction comparison, two geometry-only rules rank the same probe positions by the distance to the nearest ligand nucleus or by the smallest gap between fluoride and ligand van der Waals surfaces. The SambVca maps show the height of the occupied ligand surface in a bond-aligned view. [17,23] To assess whether the network uses a candidate for affinity prediction, we remove that candidate from the pooling operation and renormalize the remaining weights with the structure and model fixed."
+    ],
+    [
+      "p",
+      "To examine why affinity errors persist, we pair the direction error and FIA error of the same supervised ViSNet model molecule by molecule. A separate set of gradient-boosting regressors shares the training procedure and free-acid features, while receiving optimized adduct geometry and charges or the PBEh-3c FIA of the acid and adduct. We compare the resulting errors on matched molecules. Ligand-scaffold groups are resampled for paired confidence intervals. Further comparisons with learned corrections to low-level FIA are provided in the Supporting Information. [7,15]"
     ],
     [
       "h",
@@ -111,283 +105,73 @@
     [
       "h",
       2,
-      "Accuracy from acid geometry and electronic information"
+      "Geometry-aware prediction across diverse coordination environments"
     ],
     [
       "p",
-      "DimeNet++ gives the lowest mean main-test MAE among the geometric models, 11.21 ± 0.27 kJ mol−1 (Table 1). The EGNN baseline gives 12.08 ± 0.16; the radial center and sum readouts give 12.22 and 12.39, respectively. The three-seed DimeNet++ ensemble achieves 10.29, compared with 12.11 for released FIA-GNN predictions, a paired reduction of 1.82 kJ mol−1 with 95% interval 1.59–2.06. This gain compares the resulting connectivity and optimized-geometry workflows, including their respective training procedures."
-    ],
-    [
-      "table",
-      "Table 1. Main-test MAE in kJ mol−1. Neural values are three-seed mean ± sample SD, except the one-seed composition controls. Ensemble errors use averaged predictions. FIA-GNN uses released predictions.",
-      [
-        "Model",
-        "Inputs",
-        "MAE",
-        "Ensemble MAE"
-      ],
-      [
-        [
-          "FIA-GNN",
-          "Connectivity",
-          "12.11",
-          "—"
-        ],
-        [
-          "HGB metadata",
-          "Metadata",
-          "37.57",
-          "—"
-        ],
-        [
-          "HGB RDKit",
-          "Metadata + 2D",
-          "18.73",
-          "—"
-        ],
-        [
-          "HGB acid QM",
-          "Metadata + acid QM",
-          "23.02",
-          "—"
-        ],
-        [
-          "HGB 2D + acid QM",
-          "Metadata + 2D + acid QM",
-          "17.35",
-          "—"
-        ],
-        [
-          "Composition control",
-          "Composition",
-          "28.70",
-          "28.70"
-        ],
-        [
-          "EGNN feature messages",
-          "Acid geometry",
-          "12.08 ± 0.16",
-          "11.04"
-        ],
-        [
-          "DimeNet++",
-          "Acid geometry",
-          "11.21 ± 0.27",
-          "10.29"
-        ],
-        [
-          "Radial, sum readout",
-          "Acid geometry",
-          "12.39 ± 0.11",
-          "11.22"
-        ],
-        [
-          "Radial, center readout",
-          "Acid geometry",
-          "12.22 ± 0.17",
-          "11.15"
-        ],
-        [
-          "Composition + acid QM",
-          "Composition + QM",
-          "20.16",
-          "20.16"
-        ],
-        [
-          "Geometry + acid QM",
-          "Acid geometry + QM",
-          "12.18 ± 0.04",
-          "11.12"
-        ]
-      ]
+      "The direct screening ensemble attains an MAE of 9.85 kJ mol−1 on the main test. Across the five additional test sets its pooled error is 14.06 kJ mol−1. The ensemble has lower error than the connectivity predictor on each published test set. Four-membered-ring acids are among the groups that improve, and the double macrocycles remain the most difficult group. The Supporting Information reports all splits and the performance of each model family."
     ],
     [
       "p",
-      "Spatial information substantially improves the radial model over its composition control: MAE decreases from 28.70 to 12.22 kJ mol−1. Acid electronic quantities reduce the composition-control error to 20.16, while fusion with the geometric model gives 12.18 ± 0.04. Geometry and acid electronic descriptors therefore contain overlapping predictive information in this representation (Figure 1a). Connectivity supplies another effective description, as demonstrated by FIA-GNN."
-    ],
-    [
-      "figure",
-      "representation_and_refinement",
-      "Figure 1. Main-test errors with the required molecular information specified. (a) Optimized-acid models: mean MAE ± sample SD over three seeds; the dashed line marks released FIA-GNN predictions. Values are printed in a separate column. (b) Acid-plus-adduct quantum refinement and training-derived bias controls. Panels represent different input costs."
+      "On the 1,343 official test acids with unseen complete ligand-scaffold combinations the ensemble reaches 11.79 kJ mol−1. Tri- and monodentate acids coexist in 17 acceptor classes. Within this chemical comparison, the adjusted tridentate contrast is -0.60 Å in the change of heavy-atom pair distances and +2.20 kJ mol−1 in absolute DimeNet++ error. Thus a ligand framework can move relatively little overall and still present a difficult prediction problem. The local arrangement of donors and ring substituents offers a more specific way to examine these structures."
     ],
     [
       "h",
       2,
-      "Multidentate coordination concentrates both the gain and the remaining difficulty"
+      "Learning directional coordination environments with virtual fluoride probes"
     ],
     [
       "p",
-      "The contribution of geometry depends on the ligand environment (Figure 2a). For monodentate systems, the DimeNet++ ensemble gives MAE 9.07 kJ mol−1, compared with 10.51 for FIA-GNN; the corresponding values are 8.87 and 10.65 for bidentate systems. Tridentate systems give the largest absolute gain: MAE decreases from 16.07 to 13.72, a paired reduction of 2.35 kJ mol−1 (95% interval 1.77–2.94; n = 1,875). Resolved geometry is therefore particularly useful in absolute error reduction for the ligand environments that remain hardest to infer from connectivity."
-    ],
-    [
-      "p",
-      "Binding-induced structural displacement provides a complementary view (Figure 2b). The lowest training-defined displacement quartile has DimeNet++ MAE 8.34 kJ mol−1; the upper decile has MAE 12.74. Quantum-refinement errors in the same groups are 2.54 and 4.55, respectively. Structural displacement thus identifies a chemically demanding region for both workflows, while the lower-level binding calculation supplies useful information throughout it. These are exploratory associations across chemically diverse molecules; the descriptor includes peripheral ligand motion as well as coordination-site changes."
-    ],
-    [
-      "figure",
-      "chemical_generalization",
-      "Figure 2. Chemical structure and prediction difficulty on the untouched main test. (a) Ligand-denticity groups. (b) Binding-induced heavy-atom pair-distance RMS change, binned at training-set percentiles 25, 50, 75 and 90; test counts are printed beneath each bin. Symbols denote FIA-GNN (squares), DimeNet++ (circles) and adduct-assisted refinement (diamonds). Intervals are 95% central-class-stratified molecule bootstrap intervals for fixed predictions; adduct coordinates are diagnostic quantities."
-    ],
-    [
-      "h",
-      2,
-      "P(III) separates geometric recognition from binding information"
-    ],
-    [
-      "p",
-      "P(III) is the most difficult accepting-center class for the DimeNet++ ensemble, with MAE 17.48 kJ mol−1 over 219 test molecules. EGNN, radial and acid-QM ensembles give 17.54, 17.71 and 17.76, respectively. The analogous DimeNet++ errors for As(III), Sb(III) and Bi(III) are 12.51, 9.02 and 9.26. The sharp phosphorus dependence persists across distinct acid representations, including explicit angular messages and acid electronic descriptors. In contrast, adduct-assisted refinement gives P(III) MAE 3.44, close to its broad-space error. These P(III) results place a premium on acid–adduct binding information even when an optimized acid structure is available."
-    ],
-    [
-      "p",
-      "Within P(III), geometry is especially useful for multidentate environments. The tridentate subset improves from 20.54 to 15.97 kJ mol−1, with paired reduction 4.57 (95% interval 0.90–8.31; n = 77). The monodentate contrast is less resolved, with its interval spanning zero (SI). Local angle-sum quartiles likewise retain substantial errors in every bin. This pattern directs attention to the combined coordination and electronic response of a ligand framework upon binding. It complements the geometry–acidity relations established for pnictogen pincers [17] by identifying which information improves prediction across a much broader phosphorus population."
-    ],
-    [
-      "p",
-      "Two held-out molecules illustrate this distinction (Figure 3). P_3_B014413 combines a five-membered P–O-containing ring, an aromatic carbon attachment and chlorinated substituents. Its reference FIA is 252.05 kJ mol−1. FIA-GNN and DimeNet++ give 198.75 and 204.61, whereas quantum refinement gives 250.10. The extended macrocyclic As_3_ZT018778 has reference FIA 406.10; its connectivity, geometric and refined predictions are 267.97, 368.39 and 387.87. The spatial representation recovers much of this macrocycle’s affinity, and explicit binding information improves it further. The remaining error makes this compound a useful target for focused quantum-chemical analysis. The examples connect aggregate errors to ligand architecture and remote substitution without assigning an orbital mechanism from prediction residuals."
-    ],
-    [
-      "figure",
-      "heldout_chemical_cases",
-      "Figure 3. Structurally distinct held-out Lewis acids: a P(III) heterocycle and an extended As(III) macrocycle. Structures are redrawn from FIA49k SMILES. Both molecules belong to the official main test. Predictions and signed errors are in kJ mol−1; the refinement requires lower-level acid and fluoride-adduct calculations. These illustrations accompany the full-cohort statistics in Figure 2 and the SI."
-    ],
-    [
-      "h",
-      2,
-      "Constrained frameworks reorganize at the accepting center"
-    ],
-    [
-      "p",
-      "The tridentate boron and phosphorus frameworks in Figure 4 illustrate two geometric responses within tethered ligand systems. The boron framework contains carbon and oxygen attachments, while the phosphorus framework binds through three sulfur atoms. Their molecular drawings expose the ring connectivity; coordination-site depictions show the corresponding optimized free-acid and fluoride-adduct structures under a common projection. Such paired structures make the change in the binding site directly visible."
-    ],
-    [
-      "p",
-      "For B_3_ZT009074, the sum of the three ligand–B–ligand angles changes from 359.7° to 339.5°, consistent with a nearly planar acid center reorganizing on fluoride coordination. P_3_ZT017132 changes from 316.6° to 355.7°, within its sulfur-tethered environment. The reference FIAs are 68.76 and 140.55 kJ mol−1, respectively. These structures illustrate coordination flexibility in constrained acids; both are training-set examples used here for structural interpretation. The thermodynamic contribution of this rearrangement is contained in the relative acid and adduct energies. Its separation into acid deformation and acid–fluoride interaction would require consistent single-point energies at the paired geometries."
-    ],
-    [
-      "p",
-      "The extended arsenic frameworks illustrate the complementary role of the ligand electronic environment (structure atlas in the SI). As_3_ZT018788 and As_3_ZT018778 share three sp2-carbon attachments and the same recorded tridentate macrocycle class, with first-shell angle sums of 279.5° and 275.2°. Their reference FIAs nevertheless span 106.54–406.10 kJ mol−1. The dimethylamino-substituted framework has a higher calculated acid LUMO energy and lower electrophilicity than the extensively halogenated framework. This electronic contrast accompanies a large affinity difference despite similar local angle sums, illustrating the information carried by the extended ligand environment. The pair provides a structural comparison; the full denticity and center-class populations establish the predictive trends."
+      "The tethered boron and phosphorus acids in Figure 2 illustrate how a ligand framework shapes the space around the acceptor. In each optimized adduct, the fluorine lies on the side with greater clearance from the opposite ring backbone. The original donors also adjust locally. At boron, their angle sum decreases from 360° to 340° as the site moves away from planarity. In the phosphorus cage it rises from 317° to 356° as the three sulfur donors approach a plane. Opposite changes in local geometry are therefore compatible with the spatial constraints imposed by two tethered frameworks."
     ],
     [
       "figure",
       "constrained_coordination",
-      "Figure 4. Coordination changes in constrained boron and phosphorus Lewis acids. Complete connectivity drawings are followed by depictions of the accepting center and its three original directly attached atoms in the free acid and fluoride adduct; fluoride is green. Site depictions use released PBEh-3c coordinates. Adducts are rigidly aligned to the three original center–ligand vectors, followed by a shared orthographic projection. Angle sums use the three original ligand atoms; the center-shell distance change is RMS over acid heavy atoms within 2.7 Å. Both molecules are structural illustrations from training."
-    ],
-    [
-      "h",
-      2,
-      "Central-element corrections persist at matched ligand identity"
+      "Figure 2. Local structure of a boron cage and a phosphorus cage before and after fluoride binding. The drawings identify the ligand framework, and the projected structures show the three original donors and the fluoride in the adduct. Structures were aligned on the donor vectors. Both molecules are training-set illustrations."
     ],
     [
       "p",
-      "Quantum refinement resolves a large systematic component of the computational reference difference (Figure 1b). Raw PBEh-3c FIA has main-test MAE 23.33 kJ mol−1 and signed error -23.04. A global training-set correction lowers MAE to 10.06; center-class corrections give 7.15. The metadata correction reaches 4.84, and the full correction gives 3.29, RMSE 4.49 and R² 0.9965. Molecular descriptors resolve variation within each center class as well as the mean periodic trends."
-    ],
-    [
-      "table",
-      "Table 2. Quantum-refinement MAE in kJ mol−1 across the official test groups. All rows use lower-level acid-plus-adduct FIA; correction parameters use training molecules.",
-      [
-        "Model",
-        "Main",
-        "CSD",
-        "Bimacro",
-        "Ring-4",
-        "PT",
-        "Catalysts"
-      ],
-      [
-        [
-          "PBEh-3c",
-          "23.33",
-          "26.73",
-          "29.76",
-          "26.64",
-          "14.19",
-          "14.63"
-        ],
-        [
-          "Global bias",
-          "10.06",
-          "10.67",
-          "11.31",
-          "10.00",
-          "9.78",
-          "9.74"
-        ],
-        [
-          "Center-class bias",
-          "7.15",
-          "8.41",
-          "8.33",
-          "6.82",
-          "3.23",
-          "6.82"
-        ],
-        [
-          "Metadata Δ model",
-          "4.84",
-          "6.94",
-          "5.00",
-          "3.79",
-          "5.37",
-          "3.21"
-        ],
-        [
-          "Full Δ model",
-          "3.29",
-          "3.77",
-          "4.03",
-          "3.03",
-          "4.30",
-          "2.32"
-        ]
-      ]
+      "We next test whether a network can learn from this local information. On the main test, the fixed-size ViSNet isotropic, directional, and direction-supervised variants give MAEs of 11.67, 11.87, and 11.26 kJ mol−1, respectively. The direction-supervised model has the smallest error in this single-seed comparison. The DimeNet++ warm-start control also recovers the adduct orientation with auxiliary supervision and has a smaller FIA response to the modification (Supporting Information)."
     ],
     [
       "p",
-      "Matching exact ligand identity retains a central-element dependence (Figure 5). Across 34 training ligand sets shared by P(III) and As(III), the reference-minus-PBEh-3c correction is 2.66 kJ mol−1 larger for As(III), with paired bootstrap interval 0.84–4.62. The corresponding differences are 6.40 kJ mol−1 for 98 Ge(II)/Sn(II) pairs and 6.35 for 103 Sn(II)/Pb(II) pairs. Other neighboring-center contrasts are smaller or less resolved. These matched series separate a periodic component of the method correction from changes in ligand population. They provide a chemical reason to condition refinement on both accepting-center identity and molecular environment."
+      "On the 4,297 main-test acids with reliable alignments, the supervised ViSNet predicts the fluoride direction with a median error of 15.1°. The nuclear and van der Waals clearance rules give medians of 70.8° and 67.3°, respectively. The gap between these results shows that the trained network extracts directional structure beyond the maximum-clearance criterion. Figure 3 illustrates this difference for a tridentate boron acid, where the largest nuclear clearance lies nearly opposite the observed direction and the model identifies the fluoride-facing side."
     ],
     [
       "figure",
-      "method_corrections",
-      "Figure 5. Chemical dependence of reference-minus-PBEh-3c FIA in training. (a) Center-class means with within-class SD. (b) Paired differences between neighboring central elements at identical canonical ligand sets, with 95% ligand-set bootstrap intervals. All nine declared contrasts are shown, including intervals spanning zero."
+      "sambvca_steric_maps",
+      "Figure 3. SambVca maps of two selected positive held-out cases. Color indicates the height of the occupied ligand surface within 3.5 Å of the acceptor, viewed along the acceptor–sulfur axis. Circles and stars mark the model and optimized-adduct directions projected at the same radius for each compound. The angle errors are calculated in three dimensions."
     ],
     [
       "p",
-      "The full correction gives errors of 3.77 kJ mol−1 for CSD molecules, 4.03 for bimacrocycles and 3.03 for four-membered rings (Table 2). On the independently fitted ligand-scaffold partition it retains MAE 3.35, compared with 7.25 for center-class bias correction. This transfer across complete scaffold combinations supports a molecular correction that extends beyond the average accepting-center offset. The practical use is refinement of an available PBEh-3c binding calculation to the specified FIA49k reference."
+      "Masking the preferred candidate increases the absolute FIA error in both examples by 5.8 and 8.9 kJ mol−1. Across the full main test, masking the highest-weight direction raises MAE by 0.31 kJ mol−1, compared with 0.05 kJ mol−1 for a uniformly chosen candidate. This perturbation connects the preferred directions to the affinity output of the fitted model."
     ],
     [
       "h",
       2,
-      "Geometry provenance introduces a distinct molecular sensitivity"
+      "Beyond coordination geometry: the information required for binding affinity"
     ],
     [
       "p",
-      "The independently fitted radial-center model gives MAE 12.77 ± 0.13 kJ mol−1 on held-out ligand-scaffold combinations, compared with 19.10 for the matched RDKit control. Acid-QM fusion gives 12.75 ± 0.03. This evaluates transfer across complete scaffold combinations with shared chemical components; DimeNet++ is evaluated on the official partition. The external-group matrix in the SI additionally shows that bimacrocycles remain challenging for acid-only prediction, with ensemble errors 20.76 for DimeNet++ and 19.89 for acid-QM fusion, compared with 24.08 for FIA-GNN."
-    ],
-    [
-      "p",
-      "A change in structure-generation method creates a separate source of sensitivity. Supplying GFN2-xTB rather than PBEh-3c acid geometries to the frozen radial ensemble increases main-test MAE from 11.15 to 13.02 kJ mol−1. The paired-geometry analysis locates this penalty (Figure 6). In the lower half of the training-defined geometry-disagreement distribution, MAE increases by 1.05 kJ mol−1. Above the training 90th percentile, 0.386 Å pair-distance RMS difference, the increase is 4.91 (95% interval 3.96–5.85; n = 703). PBEh-geometry errors in these groups are similar, 10.70 and 11.02, while xTB-input errors rise from 11.74 to 15.93. The molecular sensitivity to a changed geometry source is therefore distinct from difficulty within the trained structural domain."
-    ],
-    [
-      "p",
-      "This concentration persists after giving each accepting-center class equal weight: the mean penalty is 1.68 kJ mol−1 below the training upper-decile threshold and 3.76 above it, across all 21 classes. Paired geometry agreement thus provides a useful criterion for validating a proposed change in the structural workflow. It requires structures from both protocols on the validation compounds. Independent training with the cheaper geometries would address the complementary question of accuracy within that new geometry domain."
+      "Two tridentate As(III) macrocycles have similar C–As–C angle sums and very different affinities (Figure 4). One bears dimethylamino substituents, whereas the other contains trichloromethyl groups. The latter has a lower calculated LUMO energy and a reference FIA about 300 kJ mol−1 higher. The comparison draws attention to the electronic environment of the arsenic center at similar local geometries. In related pnictogen complexes, conjugation and pyramidalization can change the availability of acceptor orbitals at the central atom. [17]"
     ],
     [
       "figure",
-      "geometry_disagreement",
-      "Figure 6. Concentration of geometry-source sensitivity in structurally disagreeing acids. Geometry disagreement is the heavy-atom pair-distance RMS difference between PBEh-3c and GFN2-xTB acid structures; bins use training percentiles. (a) Main-test MAE of the same frozen radial ensemble with the two structural inputs. (b) Paired MAE increase, with test counts and 95% central-class-stratified molecule bootstrap intervals. All weights, identities and reference targets are unchanged."
-    ],
-    [
-      "h",
-      2,
-      "Chemical scope"
+      "arsenic_macrocycles",
+      "Figure 4. Two tridentate As(III) macrocycles with comparable sums of the three C–As–C bond angles and different reference affinities. Structures are redrawn from FIA49k SMILES. The molecules illustrate variation in donor geometry and ligand electronics across the dataset."
     ],
     [
       "p",
-      "These results describe three related but distinct information requirements. Connectivity supports rapid broad-space screening. Optimized acid geometry adds the most absolute accuracy in multidentate environments, while the lower-level acid–adduct calculation is particularly effective for chemically difficult P(III) and reorganizing ligand frameworks. Reference-method correction then resolves periodic and ligand-dependent differences between quantum levels. The literature comparison in the SI places these findings alongside broad FIA-GNN prediction, scaffold-focused substituent analysis and proton-affinity Δ-learning. [1,3,16]"
+      "A chlorinated P(III) heterocycle illustrates the resulting prediction problem. Its predicted direction is 10.2° from the reference, while the fitted ViSNet underestimates FIA by 47.0 kJ mol−1. Among main-test acids with direction error at most 15°, the proportion with FIA error of at least 20 kJ mol−1 is 24.3% for P(III) and 9.4% for other acceptors (Figure 5). These exploratory cuts identify P(III) acids whose affinity remains difficult to estimate after the coordination side is recovered. The Supporting Information gives sensitivity to the angle and affinity cutoffs."
+    ],
+    [
+      "figure",
+      "joint_direction_fia_errors",
+      "Figure 5. Joint direction and FIA prediction errors for the supervised ViSNet on the direction-scored main test. The dashed lines mark exploratory thresholds of 15° and 20 kJ mol−1. P(III) acids are highlighted. The bar chart shows the fraction with large FIA error within each angle range."
     ],
     [
       "p",
-      "The endpoint remains gas-phase fluoride-binding enthalpy at the stated computational reference. Independent FIA benchmarks identify basis-set and anchoring choices as sources of reference uncertainty, [9] and multi-base borane studies demonstrate changes in relative acidity with the interacting base. [10] Generalization to other bases, solution conditions and catalytic outcomes consequently calls for corresponding target data. Within the present endpoint, the chemical analyses identify coordination environments for focused calculations and distinguish structural-domain sensitivity from the information supplied by an explicit binding calculation. Conformer-ensemble benchmarks [8] provide a complementary route to examine structural sampling within each molecule."
+      "The energy comparison addresses the same molecules. On the 18 P(III) acids in the low-angle, high-FIA-error group, the regression using adduct geometry and charges has an MAE of 22.2 kJ mol−1. With the calculated binding energy as its adduct input, the MAE is 5.6 kJ mol−1. On the full main test, the mean error reduction from this change ranges from 6.5 to 18.7 kJ mol−1 across the 21 acceptor classes. The P(III) examples clarify why the geometry of a final coordination direction and the enthalpy of producing that adduct are complementary. A binding calculation includes the cost of adjusting the acid and the net interaction with fluoride."
     ],
     [
       "h",
@@ -396,7 +180,7 @@
     ],
     [
       "p",
-      "Across FIA49k, optimized acid geometry improves prediction most strongly in absolute error for tridentate ligand environments, yet P(III) remains difficult across the tested acid representations. Acid-plus-adduct quantum refinement brings this class close to the broad-space error and transfers across held-out ligand-scaffold combinations. Matched-ligand comparisons identify a periodic component of the reference correction, while paired structures reveal a separate geometry-source penalty concentrated in acids with disagreeing optimized structures. Together, these findings connect model accuracy to coordination constraints, the molecular response to binding and the provenance of structural inputs, providing concrete criteria for selecting and validating Lewis-acidity prediction workflows."
+      "Free-acid geometry encodes a learnable fluoride coordination direction that can improve gas-phase FIA prediction. Virtual fluoride probes give the model a way to represent the coordination environment around an empty acceptor site, and adduct supervision ties the learned directions to relaxed structures. The direction and affinity comparisons identify cases in which a good description of local coordination is accompanied by a large affinity error. For these acids, P(III) among them, a calculated binding affinity provides complementary information for refining a screen based on the free acid."
     ]
   ],
   "references": [
@@ -416,6 +200,11 @@
     "RDKit: Open-source cheminformatics, version 2026.09.2. https://www.rdkit.org/.",
     "F. Pedregosa et al. Scikit-learn: Machine Learning in Python. J. Mach. Learn. Res. 2011, 12, 2825–2830. https://jmlr.org/papers/v12/pedregosa11a.html.",
     "D. Bhattacharya, Y. Liu, V. R. Cooper and W. F. Reinhart. Accelerating proton affinity prediction with multi-fidelity machine learning. Digital Discovery 2026, in press. https://doi.org/10.1039/D6DD00362A.",
-    "T. Z. Kirsch, T. J. Hannah and S. S. Chitnis. Influence of Pnictogen and Ligand Framework on the Lewis Acidity and Steric Environment in Pnictogen Pincer Complexes. Chem. Eur. J. 2025, 31, e202403258. https://doi.org/10.1002/chem.202403258."
+    "T. Z. Kirsch, T. J. Hannah and S. S. Chitnis. Influence of Pnictogen and Ligand Framework on the Lewis Acidity and Steric Environment in Pnictogen Pincer Complexes. Chem. Eur. J. 2025, 31, e202403258. https://doi.org/10.1002/chem.202403258.",
+    "P. van Gerwen, K. R. Briling, C. Bunne, V. R. Somnath, R. Laplaza, A. Krause and C. Corminboeuf. 3DReact: Geometric Deep Learning for Chemical Reactions. J. Chem. Inf. Model. 2024, 64, 5771–5785. https://doi.org/10.1021/acs.jcim.4c00104.",
+    "Q. Zhao, D. M. Anstine, O. Isayev and B. M. Savoie. Δ² machine learning for reaction property prediction. Chem. Sci. 2023, 14, 13392–13401. https://doi.org/10.1039/D3SC02408C.Y. Wang et al. Enhancing geometric representations for molecules with equivariant vector-scalar interactive message passing. Nat. Commun. 2024, 15, 313. https://doi.org/10.1038/s41467-023-43720-2.",
+    "S.-C. Li, H. Wu, A. Menon, K. A. Spiekermann, Y.-P. Li and W. H. Green. When Do Quantum Mechanical Descriptors Help Graph Neural Networks to Predict Chemical Properties? J. Am. Chem. Soc. 2024, 146, 23103–23120. https://doi.org/10.1021/jacs.4c04670.",
+    "X. Chen, Z.-J. Zhang, X. Hong and L. Ackermann. Integrating a multitask graph neural network with DFT calculations for site-selectivity prediction of arenes and mechanistic knowledge generation. Nat. Synth. 2025, 4, 877–887. https://doi.org/10.1038/s44160-025-00770-2.",
+    "L. Falivene et al. SambVca 2. A Web Tool for Analyzing Catalytic Pockets with Topographic Steric Maps. Organometallics 2016, 35, 2286–2293. https://doi.org/10.1021/acs.organomet.6b00371."
   ]
 }

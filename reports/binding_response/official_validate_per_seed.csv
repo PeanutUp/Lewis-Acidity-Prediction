@@ -1,0 +1,49 @@
+arm,member,cohort,n,mae
+control,1,overall,7001,10.4573955037386
+control,1,denticity:tri,1893,13.517688544327
+control,1,center:P(III),260,15.347244549883852
+control,1,high displacement,688,13.139782866444113
+control,2,overall,7001,10.883000229505386
+control,2,denticity:tri,1893,14.002877409840881
+control,2,center:P(III),260,15.632911943664883
+control,2,high displacement,688,13.77836812717223
+control,3,overall,7001,10.655269844471109
+control,3,denticity:tri,1893,13.419535620477149
+control,3,center:P(III),260,14.794195708898433
+control,3,high displacement,688,13.655409721622439
+original,1,overall,7001,10.495937064262478
+original,1,denticity:tri,1893,13.4473528319664
+original,1,center:P(III),260,15.640707775890434
+original,1,high displacement,688,13.073748583914874
+original,2,overall,7001,10.83415926938595
+original,2,denticity:tri,1893,13.99070694114842
+original,2,center:P(III),260,15.650039989486014
+original,2,high displacement,688,13.757708663717834
+original,3,overall,7001,10.58313934072405
+original,3,denticity:tri,1893,13.343991555116467
+original,3,center:P(III),260,14.694726330250537
+original,3,high displacement,688,13.505304367022946
+geometry,1,overall,7001,10.479051620506144
+geometry,1,denticity:tri,1893,13.420230464543533
+geometry,1,center:P(III),260,15.50800627666758
+geometry,1,high displacement,688,13.166648741267338
+geometry,2,overall,7001,10.947866779255586
+geometry,2,denticity:tri,1893,14.089157275554324
+geometry,2,center:P(III),260,15.636443170759147
+geometry,2,high displacement,688,13.7727014022882
+geometry,3,overall,7001,10.680920341052214
+geometry,3,denticity:tri,1893,13.405344821543325
+geometry,3,center:P(III),260,14.893378159239925
+geometry,3,high displacement,688,13.70834924682547
+both,1,overall,7001,10.462795099934032
+both,1,denticity:tri,1893,13.561034669495339
+both,1,center:P(III),260,15.495702859640229
+both,1,high displacement,688,13.048037883081083
+both,2,overall,7001,10.871968061237956
+both,2,denticity:tri,1893,14.055216272738804
+both,2,center:P(III),260,15.735256106346451
+both,2,high displacement,688,13.719621563492735
+both,3,overall,7001,10.631987011022373
+both,3,denticity:tri,1893,13.376012466949614
+both,3,center:P(III),260,15.150514838888418
+both,3,high displacement,688,13.54123723193283

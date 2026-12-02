@@ -17,11 +17,19 @@
 Regenerate the sources and compile from the repository root:
 
 ```bash
+python scripts/plot_direction_manuscript.py
 python scripts/build_manuscripts.py
 bash scripts/compile_manuscripts.sh
 ```
 
-Install `python-docx` and `pandas` for the source generator. The compile script
+Create editable journal projects with `python scripts/package_latex.py --output
+/absolute/path/to/delivery`. Each ZIP opens with `main.tex` as the article
+and `supplement.tex` as the supplement. Edit `body.tex` and
+`supporting_information_body.tex` directly within that project.
+
+Edit `figures/probe_architecture.svg` to change Figure 1 and regenerate its vector PDF.
+
+Install `python-docx` and `pandas` for the source generator, and `matplotlib`, `rdkit`, and `cairosvg` for the figure generator. The compile script
 uses Tectonic (or the executable in `TECTONIC`); it downloads missing TeX packages
 on first use. Alternatively, upload the whole manuscript directory to Overleaf,
 choose the article or supplement root file for the target journal, and use XeLaTeX

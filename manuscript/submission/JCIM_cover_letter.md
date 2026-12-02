@@ -1,10 +1,10 @@
 Dear Editor,
 
-Please consider “Coordination Constraints and Information Content in Predicting Lewis Acidity” as an Article for the *Journal of Chemical Information and Modeling*.
+Please consider “Learning Directional Coordination Environments for Lewis Acidity Prediction” as an Article for the *Journal of Chemical Information and Modeling*.
 
-This work examines what geometric representations encode about fluoride binding and how to tell when a predictor needs explicit information about the bound state. On FIA49k, we compare directional message passing with released connectivity predictions on the same molecules and evaluate classical descriptors, electronic quantities, and geometry controls. We relate the differences in error to denticity and accepting-center chemistry, and use a separate ligand-scaffold-combination holdout to assess transfer. Testing the same fitted model on paired geometries further identifies a source of error tied to structural disagreement.
+We introduce an acceptor-centered representation for predicting gas-phase fluoride ion affinity from a single free-acid geometry. Virtual fluoride probes sample candidate coordination directions, and optimized fluoride adducts supply an auxiliary training target. An ensemble incorporating the model attains a mean absolute error of 9.85 kJ/mol on the FIA49k main test.
 
-The analysis provides a chemical basis for choosing a representation and deciding when to use a quantum refinement workflow. The accompanying code, frozen predictions, and model configurations allow these comparisons to be inspected at the molecule level.
+Matched model controls and ligand steric maps connect the learned directions to the local coordination environment. The joint analysis of direction and affinity errors identifies P(III) acids whose affinities remain difficult to estimate from the free acid. Matched binding-input comparisons show how calculated affinities improve these estimates and quantify the variation in benefit across acceptor classes.
 
 Sincerely,
 

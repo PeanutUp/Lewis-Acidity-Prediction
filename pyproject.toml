@@ -4,10 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lewis-acidity-benchmark"
-version = "0.2.0"
-description = "Reproducible, ID-aligned FIA49k geometry and quantum-refinement benchmarks"
+version = "0.3.0"
+description = "Geometry-based fluoride ion affinity prediction with virtual fluoride probes"
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26", "pandas>=2.2", "torch>=2.6"]
+dependencies = ["numpy>=1.26,<2", "pandas>=2.2", "torch>=2.6"]
+
+[project.optional-dependencies]
+screening = ["torch-geometric==2.6.1", "scipy>=1.15", "sympy>=1.13"]
+
+[project.scripts]
+fia-prepare = "lewis_acidity.prepare:main"
+fia-train = "lewis_acidity.train:main"
+fia-evaluate = "lewis_acidity.evaluate:main"
+fia-predict = "lewis_acidity.predict:main"
 
 [tool.setuptools.packages.find]
 include = ["lewis_acidity*"]
+
+[tool.setuptools.package-data]
+lewis_acidity = ["PYG_LICENSE"]

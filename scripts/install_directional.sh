@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Run after installing torch 2.6.0+cu124 in your own virtual environment.
+
+# Install extensions built for the active PyTorch runtime.
+wheel_tag=$(python - <<'PY'
+import torch
+
+version = torch.__version__.split("+", 1)[0]
+platform = "cpu" if torch.version.cuda is None else "cu" + torch.version.cuda.replace(".", "")
+if torch.version.hip is not None:
+    raise SystemExit("Install PyG extensions for your ROCm runtime manually.")
+print(f"{version}+{platform}")
+PY
+)
 python -m pip install torch-geometric==2.6.1
 python -m pip install --only-binary=:all: torch-cluster torch-scatter torch-sparse \
-  -f https://data.pyg.org/whl/torch-2.6.0+cu124.html
+  -f "https://data.pyg.org/whl/torch-${wheel_tag}.html"

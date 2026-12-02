@@ -1,7 +1,7 @@
 \providecommand*{\mcitethebibliography}{\thebibliography}
 \csname @ifundefined\endcsname{endmcitethebibliography}
 {\let\endmcitethebibliography\endthebibliography}{}
-\begin{mcitethebibliography}{17}
+\begin{mcitethebibliography}{15}
 \providecommand*{\natexlab}[1]{#1}
 \providecommand*{\mciteSetBstSublistMode}[1]{}
 \providecommand*{\mciteSetBstMaxWidthForm}[2]{}
@@ -43,14 +43,6 @@ J.~Fenogli, L.~Grimaud and R.~Vuilleumier, \emph{Digital Discovery}, 2025,
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
 \EndOfBibitem
-\bibitem[Mahdian \emph{et~al.}(2026)Mahdian, Laasonen, and
-  Farshadfar]{mahdian2026base}
-A.~Mahdian, K.~Laasonen and K.~Farshadfar, \emph{Inorganic Chemistry}, 2026,
-  \textbf{65}, 25557--25566\relax
-\mciteBstWouldAddEndPuncttrue
-\mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
-{\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
-\EndOfBibitem
 \bibitem[Kirsch \emph{et~al.}(2025)Kirsch, Hannah, and
   Chitnis]{kirsch2025pnictogen}
 T.~Z. Kirsch, T.~J. Hannah and S.~S. Chitnis, \emph{Chemistry -- A European
@@ -76,27 +68,27 @@ J.~Gasteiger, S.~Giri, J.~T. Margraf and S.~G{\"u}nnemann, \emph{Fast and
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
 \EndOfBibitem
-\bibitem[Sch{\"u}tt \emph{et~al.}(2017)Sch{\"u}tt, Kindermans, Sauceda,
-  Chmiela, Tkatchenko, and M{\"u}ller]{schutt2017schnet}
-K.~T. Sch{\"u}tt, P.-J. Kindermans, H.~E. Sauceda, S.~Chmiela, A.~Tkatchenko
-  and K.-R. M{\"u}ller, Advances in Neural Information Processing Systems,
-  2017\relax
+\bibitem[Wang \emph{et~al.}(2024)Wang, Wang, Li, He, Li, Wang, Zheng, Shao, and
+  Liu]{wang2024visnet}
+Y.~Wang, T.~Wang, S.~Li, X.~He, M.~Li, Z.~Wang, N.~Zheng, B.~Shao and T.-Y.
+  Liu, \emph{Nature Communications}, 2024, \textbf{15}, 313\relax
 \mciteBstWouldAddEndPuncttrue
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
 \EndOfBibitem
-\bibitem[Ramakrishnan \emph{et~al.}(2015)Ramakrishnan, Dral, Rupp, and von
-  Lilienfeld]{ramakrishnan2015delta}
-R.~Ramakrishnan, P.~O. Dral, M.~Rupp and O.~A. von Lilienfeld, \emph{Journal of
-  Chemical Theory and Computation}, 2015, \textbf{11}, 2087--2096\relax
+\bibitem[Li \emph{et~al.}(2024)Li, Wu, Menon, Spiekermann, Li, and
+  Green]{li2024qmdescriptors}
+S.-C. Li, H.~Wu, A.~Menon, K.~A. Spiekermann, Y.-P. Li and W.~H. Green,
+  \emph{Journal of the American Chemical Society}, 2024, \textbf{146},
+  23103--23120\relax
 \mciteBstWouldAddEndPuncttrue
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
 \EndOfBibitem
-\bibitem[Bhattacharya \emph{et~al.}(2026)Bhattacharya, Liu, Cooper, and
-  Reinhart]{bhattacharya2026proton}
-D.~Bhattacharya, Y.~Liu, V.~R. Cooper and W.~F. Reinhart, \emph{Digital
-  Discovery}, 2026\relax
+\bibitem[Chen \emph{et~al.}(2025)Chen, Zhang, Hong, and
+  Ackermann]{chen2025siteselectivity}
+X.~Chen, Z.-J. Zhang, X.~Hong and L.~Ackermann, \emph{Nature Synthesis}, 2025,
+  \textbf{4}, 877--887\relax
 \mciteBstWouldAddEndPuncttrue
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
@@ -120,9 +112,18 @@ L.~M. Sigmund, \emph{{FIA49k\_predictions.csv.gz}}, Figshare, version 1,
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
 \EndOfBibitem
-\bibitem[{RDKit developers}(2026)]{rdkit}
-{RDKit developers}, \emph{{RDKit}: Open-source cheminformatics}, 2026,
-  \url{https://www.rdkit.org/}, Version 2026.09.2\relax
+\bibitem[Falivene \emph{et~al.}(2016)Falivene, Credendino, Poater, Petta,
+  Serra, Oliva, Scarano, and Cavallo]{falivene2016sambvca}
+L.~Falivene, R.~Credendino, A.~Poater, A.~Petta, L.~Serra, R.~Oliva, V.~Scarano
+  and L.~Cavallo, \emph{Organometallics}, 2016, \textbf{35}, 2286--2293\relax
+\mciteBstWouldAddEndPuncttrue
+\mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
+{\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
+\EndOfBibitem
+\bibitem[Ramakrishnan \emph{et~al.}(2015)Ramakrishnan, Dral, Rupp, and von
+  Lilienfeld]{ramakrishnan2015delta}
+R.~Ramakrishnan, P.~O. Dral, M.~Rupp and O.~A. von Lilienfeld, \emph{Journal of
+  Chemical Theory and Computation}, 2015, \textbf{11}, 2087--2096\relax
 \mciteBstWouldAddEndPuncttrue
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
@@ -134,23 +135,6 @@ F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel,
   M.~Blondel, P.~Prettenhofer, R.~Weiss, V.~Dubourg, J.~Vanderplas, A.~Passos,
   D.~Cournapeau, M.~Brucher, M.~Perrot and E.~Duchesnay, \emph{Journal of
   Machine Learning Research}, 2011, \textbf{12}, 2825--2830\relax
-\mciteBstWouldAddEndPuncttrue
-\mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
-{\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
-\EndOfBibitem
-\bibitem[Lehmann \emph{et~al.}(2025)Lehmann, Balogun, Reimann, and
-  Kaupp]{lehmann2025fia}
-M.~Lehmann, S.~N. Balogun, M.~Reimann and M.~Kaupp, \emph{Chemistry -- A
-  European Journal}, 2025, \textbf{31}, e202404662\relax
-\mciteBstWouldAddEndPuncttrue
-\mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
-{\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax
-\EndOfBibitem
-\bibitem[Zhu \emph{et~al.}(2024)Zhu, Hwang, Adams, Liu, Nan, Stenfors, Du,
-  Chauhan, Wiest, Isayev, Coley, Sun, and Wang]{zhu2024marcel}
-Y.~Zhu, J.~Hwang, K.~Adams, Z.~Liu, B.~Nan, B.~Stenfors, Y.~Du, J.~Chauhan,
-  O.~Wiest, O.~Isayev, C.~W. Coley, Y.~Sun and W.~Wang, International
-  Conference on Learning Representations, 2024\relax
 \mciteBstWouldAddEndPuncttrue
 \mciteSetBstMidEndSepPunct{\mcitedefaultmidpunct}
 {\mcitedefaultendpunct}{\mcitedefaultseppunct}\relax

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying manuscript."
+title: "Learning Directional Coordination Environments for Lewis Acidity Prediction"
+type: software
+version: "0.3.0"
+repository-code: "https://github.com/PeanutUp/Lewis-Acidity-Prediction"
+authors:
+  - family-names: Huang
+    given-names: Simin
+  - family-names: Zong
+    given-names: Shenqi
+  - family-names: Chen
+    given-names: Han
+  - family-names: Zhang
+    given-names: Shaoguang

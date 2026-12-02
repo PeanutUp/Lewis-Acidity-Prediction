@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "weights": {
+    "default": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "by_center": {}
+  },
+  "geometry": "GFN2-xTB",
+  "models": [
+    {
+      "path": "../../runs/acid-mix-s1/best.pt",
+      "sha256": "117df19d15800287d6955b2b6cfa0cef129b3578ad66aa8d4e1b8fd5c8cf0bd7"
+    },
+    {
+      "path": "../../runs/acid-mix-s2/best.pt",
+      "sha256": "fa1e71a929906bbd5301c43f1c9ad48c7d6d7f2ef8de8c67beb83d2751764fc9"
+    },
+    {
+      "path": "../../runs/acid-mix-s3/best.pt",
+      "sha256": "af295d96bbd93b3f43295ccfa62290c088526ba6315b9574a7d323ff6d25490a"
+    }
+  ]
+}

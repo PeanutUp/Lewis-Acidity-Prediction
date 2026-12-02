@@ -16,6 +16,7 @@ from rdkit import Chem
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'reports/chemistry'
 TARGET = 'fia_gas-DSDBLYP'
+LOW_LEVEL_FIA = 'fia_gas-PBEh3c'
 MODELS = {
     'FIA-GNN': 'public_reference/fia_gnn_gas_{split}_predictions.csv',
     'DimeNet++': 'neural_predictions/dimenet_{split}.csv',
@@ -110,6 +111,27 @@ def summarize(data, category, include_gain=True):
     return pd.DataFrame(rows)
 
 
+def compare_binding_information(train, test):
+    """Relate denticity to displacement and check the P(III) binding controls."""
+    displacement = 'heavy_pair_distance_rms_change'
+    groups = test.groupby('denticity_class')[displacement].median()
+    by_center = test.groupby(['ca_class', 'denticity_class'])[displacement].median().unstack()
+    common = by_center.dropna(subset=['mono', 'tri'])
+
+    phosphorus = test.loc[test.ca_class.eq('P(III)')]
+    training_phosphorus = train.loc[train.ca_class.eq('P(III)')]
+    bias = (training_phosphorus[TARGET] - training_phosphorus[LOW_LEVEL_FIA]).mean()
+    raw_error = phosphorus[LOW_LEVEL_FIA] - phosphorus[TARGET]
+    return {
+        'median_displacement_by_denticity_angstrom': groups.to_dict(),
+        'centers_with_mono_and_tri': len(common),
+        'centers_with_lower_tri_median': int(common['tri'].lt(common['mono']).sum()),
+        'phosphorus_PBEh3c_mean_signed_error': float(raw_error.mean()),
+        'phosphorus_PBEh3c_raw_mae': float(raw_error.abs().mean()),
+        'phosphorus_PBEh3c_class_bias_mae': float((raw_error + bias).abs().mean()),
+    }
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     data = pd.read_csv(ROOT/'.data/FIA49k.csv.gz', low_memory=False).set_index('Compound')
@@ -192,6 +214,7 @@ def main():
         n_angle_assignments=len(shape), max_bond_radius_ratio=float(shape.max_bond_radius_ratio.max()),
         intervals='2000 molecule bootstrap resamples, stratified by central class, seed 20261114; fixed models',
         geometry_shift_class_standardized={'non_tail': standard[False], 'tail': standard[True], 'n_classes': len(valid)},
+        binding_information=compare_binding_information(train, test),
         scope='Association and representation diagnostics; structural displacement is distinct from deformation energy; paired adduct geometry is diagnostic only',
         case_selection='Nine structurally diverse illustrations; all original selected identifiers retained; memberships explicit; no training predictions displayed')
     (OUT/'protocol.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\n')

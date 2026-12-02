@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "selected": "global",
+  "validation_group_cv_mae": {
+    "reference": 9.887252812858621,
+    "global": 9.704867692013465,
+    "acceptor_element": 9.70633938194656
+  },
+  "models": [
+    {
+      "path": "../../runs/dimenet-s1/best.pt",
+      "sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6"
+    },
+    {
+      "path": "../../runs/dimenet-s3/best.pt",
+      "sha256": "eaaa81c8320a6901aafc058a62675ae7d6d0248fb4ca7352d3a957b88d8f0cea"
+    },
+    {
+      "path": "../../runs/egnn-sum-s2/best.pt",
+      "sha256": "4ddfd72158f20e7532b67d198ca19ef49bce91eb9ceb2191d68caa6918599ab4"
+    }
+  ],
+  "weights": {
+    "default": [
+      0.3964748240277446,
+      0.3964748240277446,
+      0.20705035194451077
+    ],
+    "by_center": {}
+  },
+  "family_weights": {
+    "default": [
+      0.7929496480554892,
+      0.20705035194451077
+    ],
+    "by_center": {}
+  },
+  "families": {
+    "original_pair": [
+      "../../runs/dimenet-s1",
+      "../../runs/dimenet-s3"
+    ],
+    "egnn": [
+      "../../runs/egnn-sum-s2"
+    ]
+  },
+  "data": "../../.data/la-PBEh3c.npz",
+  "data_sha256": "d301fa666039627a30dd9481c334b186e704c8da45573b52ed77e268eda28bb2",
+  "scaffold_manifest": "../../reports/grouped_scaffold/manifest.csv"
+}

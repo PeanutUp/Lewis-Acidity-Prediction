@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     meta = pd.read_csv(ROOT/'.data/FIA49k.csv.gz', low_memory=False).set_index('Compound')
-    config = yaml.safe_load((ROOT/'dimenet/None/config.yaml').read_text())
-    with np.load(ROOT/'dimenet/data/fia49k_full_processed.npz', allow_pickle=False) as original:
+    config = yaml.safe_load((ROOT/'legacy/dimenet/None/config.yaml').read_text())
+    with np.load(ROOT/'legacy/dimenet/data/fia49k_full_processed.npz', allow_pickle=False) as original:
         with np.load(ROOT/'.data/la-PBEh3c.npz', allow_pickle=False) as current:
             assert np.array_equal(original['fia_gas-DSDBLYP'], current['y'])
             assert np.array_equal(original['N'], current['N'])
@@ -31,7 +31,7 @@ def main():
                   for j, i in enumerate(perm)}
     records = []
     for name in ['dimenet', 'egnn']:
-        filename = f'Contrastive Learning/{name}_sampled_predictions.xlsx'
+        filename = f'legacy/Contrastive Learning/{name}_sampled_predictions.xlsx'
         frame = pd.read_excel(ROOT/filename)
         vals = {r.mol_id:(r.true_value, r.predicted_value) for r in frame.itertuples()}
         if len(vals) != len(frame): raise ValueError('Duplicate original IDs')

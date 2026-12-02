@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "geometry": "PBEh-3c",
+  "models": [
+    {
+      "path": "../dimenet-s1.pt.gz",
+      "sha256": "8e7e90ff5f0aba6461bf40a068930df8f2ff78a037addb6c1118dc436c3c99d9",
+      "original_checkpoint_sha256": "4f3e750d76a5903e397205f6d6651b649e03f4698b0e08343e8050213715f3e6"
+    },
+    {
+      "path": "../dimenet-s2.pt.gz",
+      "sha256": "d1e038be67e301dcea12ef47f92275b41550c21e05ce24980f29669a22b8d44f",
+      "original_checkpoint_sha256": "77db6e01a31162307d6c72c414dd7857ed8bb00e6f0df7b24dcc6e6703d3697d"
+    },
+    {
+      "path": "../dimenet-s3.pt.gz",
+      "sha256": "0697fbf6f25e28d1c13276df79af125849fb8d98c0bdea6d53133fa625a2a0d3",
+      "original_checkpoint_sha256": "eaaa81c8320a6901aafc058a62675ae7d6d0248fb4ca7352d3a957b88d8f0cea"
+    },
+    {
+      "path": "../egnn-sum-s2.pt.gz",
+      "sha256": "9ab3b18326c2f9ae4d3fd1557e9d512bf1981cb5f660db7d6e7ef8d3a08b9097",
+      "original_checkpoint_sha256": "4ddfd72158f20e7532b67d198ca19ef49bce91eb9ceb2191d68caa6918599ab4"
+    },
+    {
+      "path": "../egnn-sum-s3.pt.gz",
+      "sha256": "5c822dc44e29c15e624992e504434d594c6798e5febd5fb06b0a8d5c6c1ef44f",
+      "original_checkpoint_sha256": "9932e08ea84a6e18c8eca8025450324f0ee97053357e9d965256b0491a612f18"
+    },
+    {
+      "path": "vector-norm-pose-s1.pt.gz",
+      "sha256": "0aec56d707fea73f36b4ebc9881bdeec229ea74f6d9dd498215630dfc66b5ad5",
+      "original_checkpoint_sha256": "0f5c02deaaee0281899f0bfa57a7bc6ab3248adf435be80559552c62d0506922"
+    }
+  ],
+  "weights": {
+    "default": [
+      0.2029061414477444,
+      0.2029061414477444,
+      0.2029061414477444,
+      0.058203831374011875,
+      0.058203831374011875,
+      0.2748739129087432
+    ],
+    "by_center": {}
+  }
+}

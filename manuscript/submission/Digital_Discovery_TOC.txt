@@ -1,1 +1,1 @@
-Three-dimensional geometry improves FIA predictions most for tridentate acids in absolute terms. Paired structures reveal where geometry preparation matters, and fluoride-adduct calculations enable refinement for difficult phosphorus centers.
+Virtual fluoride probes learn coordination directions from free-acid geometries and improve FIA screening. Explicit binding calculations refine affinities for difficult Lewis acids.

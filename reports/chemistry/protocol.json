@@ -31,5 +31,17 @@
     "n_classes": 21
   },
   "scope": "Association and representation diagnostics; structural displacement is distinct from deformation energy; paired adduct geometry is diagnostic only",
-  "case_selection": "Nine structurally diverse illustrations; all original selected identifiers retained; memberships explicit; no training predictions displayed"
+  "case_selection": "Nine structurally diverse illustrations; all original selected identifiers retained; memberships explicit; no training predictions displayed",
+  "binding_information": {
+    "median_displacement_by_denticity_angstrom": {
+      "bi": 0.4403137117624283,
+      "mono": 0.7904993295669556,
+      "tri": 0.3944395184516907
+    },
+    "centers_with_mono_and_tri": 17,
+    "centers_with_lower_tri_median": 17,
+    "phosphorus_PBEh3c_mean_signed_error": -33.85653561142116,
+    "phosphorus_PBEh3c_raw_mae": 33.945524539656034,
+    "phosphorus_PBEh3c_class_bias_mae": 10.305087402910054
+  }
 }

@@ -2,31 +2,37 @@
 \PassOptionsToPackage{hyphens}{url}
 \documentclass[twoside,twocolumn,9pt]{article}
 \usepackage{rsc_review}
+\usepackage{stfloats,placeins}
 \usepackage{amsmath,graphicx,booktabs,tabularx,array}
 \usepackage{url}
 \usepackage{hyperref}
-\hypersetup{hidelinks,pdftitle={Coordination Constraints and Information Content in Predicting Lewis Acidity},pdfauthor={Simin Huang, Shenqi Zong, Han Chen, Shaoguang Zhang}}
+\hypersetup{hidelinks,pdftitle={Learning Directional Coordination Environments for Lewis Acidity Prediction},pdfauthor={Simin Huang, Shenqi Zong, Han Chen, Shaoguang Zhang}}
 
 \emergencystretch=2em
-\setcounter{dbltopnumber}{2}
-\renewcommand{\dbltopfraction}{.90}
-\renewcommand{\textfraction}{.07}
-\renewcommand{\dblfloatpagefraction}{.75}
+\setcounter{topnumber}{1}
+\setcounter{bottomnumber}{0}
+\setcounter{totalnumber}{2}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\dbltopfraction}{.86}
+\renewcommand{\textfraction}{.13}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
 
 \begin{document}
 \twocolumn[\begin{@twocolumnfalse}
 \vspace*{-.4cm}
-{\sffamily\Large\bfseries Coordination Constraints and Information Content in Predicting Lewis Acidity}\par\medskip
+{\sffamily\Large\bfseries Learning Directional Coordination Environments for Lewis Acidity Prediction}\par\medskip
 {\large Simin Huang, Shenqi Zong, Han Chen, and Shaoguang Zhang\textsuperscript{*}}\par\smallskip
 {\small Tsinghua University, Beijing, China}\par
 {\small \textsuperscript{*}Department of Chemistry. Email: \href{mailto:sgzhang@tsinghua.edu.cn}{sgzhang@tsinghua.edu.cn}}\par\medskip
 {\small\bfseries Abstract}\par
-{\small Molecular geometry and electronic descriptors provide complementary routes to predicting the fluoride ion affinity (FIA) of Lewis acids, but their value depends on coordination constraints and the information available about binding. Across 48,986 FIA49k molecules, DimeNet++ achieves a main-test MAE of 11.21 $\pm$ 0.27 kJ\,mol$^{-1}$ over three training seeds, with ensemble analysis showing the largest absolute gain over released connectivity predictions for tridentate ligand environments. P(III) compounds remain difficult across acid-geometry representations, whereas refinement of a PBEh-3c acid--fluoride calculation gives MAE 3.44 kJ\,mol$^{-1}$ for this class and 3.29 kJ\,mol$^{-1}$ overall, retaining 3.35 kJ\,mol$^{-1}$ on held-out ligand-scaffold combinations. Paired molecular structures reveal a second, distinct sensitivity: the loss of accuracy upon changing geometry source is concentrated in acids whose optimized structures disagree, connecting chemical coordination, quantum refinement and structural provenance in the choice of an FIA prediction workflow.}\par\vspace{.7cm}
+{\small Gas-phase fluoride ion affinity (FIA) measures the enthalpy released when a Lewis acid binds fluoride, and screening large libraries calls for predictions from the free acid alone. We introduce virtual fluoride probes that sample the ligand environment around the acceptor and train a three-dimensional graph neural network to recognize the coordination direction found in optimized adducts. An ensemble incorporating this model achieves a mean absolute error of 9.85 kJ\,mol$^{-1}$ on the FIA49k main test from a single free-acid geometry. Direction predictions agree with held-out adducts, and explicit binding calculations improve affinity estimates for difficult acids, including P(III) compounds whose coordination direction is already well predicted.}\par\vspace{.7cm}
 \end{@twocolumnfalse}]
 \input{body}
+\FloatBarrier
 
 \section*{Supplementary information}
-Dataset and geometry provenance, partition definitions, neural configurations, seed and ensemble errors, classical controls, paired uncertainty, molecular structure atlas, geometry-source tests, and matched-ligand reference-method corrections are provided in the Supplementary Information.
+Dataset and geometry provenance, partition definitions, neural configurations, seed and ensemble errors, probe and alignment protocols, steric controls, paired uncertainty, molecular structures, geometry-source tests, and binding-input comparisons are provided in the Supplementary Information.
 
 % Insert the author-approved CRediT statement here.
 % \section*{Author contributions}
@@ -34,11 +40,12 @@ Dataset and geometry provenance, partition definitions, neural configurations, s
 % \section*{Conflicts of interest}
 
 \section*{Data availability}
-FIA49k targets (\url{https://doi.org/10.6084/m9.figshare.24635136.v1}), geometries (\url{https://doi.org/10.6084/m9.figshare.24635157.v1}), and released FIA-GNN predictions (\url{https://doi.org/10.6084/m9.figshare.24635187.v1}) are available from Figshare under CC BY 4.0. \cite{fia49ktargets,fia49kgeometries,fia49kpredictions} Preparation, training and analysis code and archived artifacts are available at \url{https://github.com/PeanutUp/Lewis-Acidity-Prediction}. The repository provides instructions for retrieving the source data and restoring the frozen checkpoints, prediction tables and split manifests. The accompanying information describes dataset provenance, model configurations, and additional evaluations.
+\href{https://doi.org/10.6084/m9.figshare.24635136.v1}{FIA49k targets}, \href{https://doi.org/10.6084/m9.figshare.24635157.v1}{geometries}, and \href{https://doi.org/10.6084/m9.figshare.24635187.v1}{released FIA-GNN predictions} are available from Figshare under CC BY 4.0. \cite{fia49ktargets,fia49kgeometries,fia49kpredictions} Preparation, training and analysis code and archived artifacts are available in the \href{https://github.com/PeanutUp/Lewis-Acidity-Prediction}{project repository}. The repository provides instructions for retrieving the source data and restoring the frozen checkpoints, prediction tables and split manifests. The accompanying information describes dataset provenance, model configurations, and additional evaluations.
 
 \section*{Acknowledgements}
 OpenAI Codex assisted with drafting and editing the manuscript and with developing and running the experiment and analysis scripts.
 % Add author-confirmed funding and other acknowledgments here.
+\balance
 \bibliographystyle{rsc}
-\bibliography{references}
+{\setlength{\bibsep}{0pt}\setstretch{1.03}\bibliography{references}}
 \end{document}

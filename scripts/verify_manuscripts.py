@@ -1,7 +1,7 @@
 """Check compiled article consistency, references and TeX layout diagnostics."""
 from datetime import date
 from pathlib import Path
-import hashlib,json,re,sys
+import hashlib,json,re,sys,unicodedata
 import pymupdf
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from latex_manuscripts import tex_text
@@ -14,11 +14,19 @@ FORBIDDEN=['earlier draft','previous draft','original draft','old manuscript',
 
 def main():
  article=json.loads((ROOT/'manuscript/article_content.json').read_text())
+ assert len(re.split(r'(?<=[.!?])\s+(?=[A-Z])',article['abstract'])) == 4
+ assert article['core_claim'] in [b[1].split('. ')[0]+'.' for b in article['blocks'] if b[0]=='p']
  body=(ROOT/'manuscript/body.tex').read_text()
  for b in article['blocks']:
   if b[0]=='p' and tex_text(b[1]) not in body:raise ValueError('Shared article body differs from the content record')
  figures=[b[1] for b in article['blocks'] if b[0]=='figure']
- assert len(figures)==6
+ assert len(figures)==5
+ captions=[(b[2] if b[0]=='figure' else b[1]).split('. ',1)[1]
+           for b in article['blocks'] if b[0] in {'figure','table'}]
+ def normalized(value):
+  value=unicodedata.normalize('NFKC',value)
+  value=re.sub(r'(?<=\w)-\s*\n(?=\w)','',value)
+  return re.sub(r'\s+',' ',value)
  checks={}
  documents = {
   'digital_discovery': 'digital_discovery',
@@ -50,6 +58,14 @@ def main():
    elif name == 'digital_discovery':
     assert 'Data availability' in text
    if is_article:
+    assert doc.metadata['title'] == article['title']
+    float_pages={}
+    for caption in captions:
+     anchor=' '.join(caption.split()[:5])
+     pages=[i+1 for i,p in enumerate(doc) if normalized(anchor) in normalized(p.get_text())]
+     assert len(pages)==1,(name,anchor,pages)
+     float_pages[caption]=pages[0]
+    assert all(list(float_pages.values()).count(page) <= 2 for page in set(float_pages.values())), (name, float_pages)
     links = {link.get('uri') for page in doc for link in page.get_links()}
     assert all(any(key in (url or '') for url in links)
                for key in ['24635136.v1', '24635157.v1', '24635187.v1',
@@ -57,15 +73,17 @@ def main():
   for phrase in FORBIDDEN:
    if phrase in re.sub(r'\s+',' ',text).lower():raise ValueError(f'{name}: obsolete narrative: {phrase}')
   if is_article:
-   assert all(f'Figure {i}' in text for i in range(1,7))
-   assert '2.66' in text and '3.35' in text
+   assert all(f'Figure {i}' in text for i in range(1, len(figures) + 1))
+   for value in ['9.85', '15.1', '67.3', '22.2', '5.6']:
+    assert value in text, (name, value)
   else:
-   assert all(f'Figure S{i}:' in text for i in range(1,5))
+   assert all(f'Figure S{i}:' in text for i in range(1,9))
   checks[name]=dict(pages=n,bytes=pdf.stat().st_size,
    sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(),
    missing_glyphs=0,undefined_references=0,overfull_boxes=0)
+  if is_article: checks[name]['figure_table_pages']=float_pages
  result=dict(date=date.today().isoformat(),documents=checks,main_figure_names=figures,
-  checks='Shared prose, compiled PDFs, bylines, correspondence, data links, journal section titles, TOC page, figures, references, glyphs, TeX boxes and obsolete-draft narrative')
+  checks='Shared prose, four-sentence abstract, core claim, PDF titles, bylines, correspondence, data links, journal section titles, TOC, figure and table placement, references, glyphs, TeX boxes and obsolete-draft narrative')
  (ROOT/'reports/latex_build_verification.json').write_text(json.dumps(result,indent=2)+'\n')
  print(json.dumps(result,indent=2))
 
