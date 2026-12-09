@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the accompanying manuscript."
+message: "If you use this software, please cite it as follows."
 title: "Learning Directional Coordination Environments for Lewis Acidity Prediction"
 type: software
 version: "0.3.0"

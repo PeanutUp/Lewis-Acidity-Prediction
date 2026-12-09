@@ -3,7 +3,6 @@ import pytest
 import torch
 from lewis_acidity.data import (MixedGeometries, Molecules, collate, content_fingerprint,
                                split_indices, verify_geometry_alignment)
-from lewis_acidity.grouped import assignment, group_key, scaffold_key
 from lewis_acidity.model import AcidityNet
 from lewis_acidity.prepare import parse_xyz
 from lewis_acidity.train import load_checkpoint
@@ -57,7 +56,7 @@ def test_composition_control_cannot_retain_radius_geometry():
 
 def test_quantum_features_fit_only_training_and_restore_frozen_preprocessing(tmp_path):
     import pandas as pd
-    from lewis_acidity.tabular import QM, META
+    from lewis_acidity.data import QM, META
     ids = np.array(['a','b','c'])
     np.savez(tmp_path/'geometry.npz', mol_id=ids, y=np.array([1.,2.,3.]),
              N=np.array([1,1,1]), Z=np.array([5,5,5]), R=np.zeros((3,3),dtype=np.float32),
@@ -132,9 +131,3 @@ def test_convex_ensemble_uses_element_override_and_default():
         blend_predictions(predictions, [5, 13], dict(default=[1., 1.]))
     weights = fit_weights(predictions, [9., 4.], [.5, .5], penalty=.01)
     assert weights[1] > .99
-
-
-def test_ligand_grouping_ignores_fragment_order_and_chemical_substitution_for_scaffolds():
-    assert group_key('Cl.[O]C') == group_key('[O]C.Cl')
-    assert assignment(group_key('Cl.[O]C')) == assignment(group_key('[O]C.Cl'))
-    assert scaffold_key('Cc1ccccc1.[Cl]') == scaffold_key('Fc1ccccc1.[Br]')

@@ -92,6 +92,11 @@ class FluoridePocket(nn.Module):
         return update, (directions, valid, log_weights)
 
 
+def strongest_physical_probe(valid, log_weights):
+    """Index the highest-weight physical probe in each molecule."""
+    return log_weights[:, :-1].masked_fill(~valid[:, :-1], -torch.inf).argmax(dim=-1)
+
+
 def fluoride_direction_loss(auxiliary, target):
     directions, valid, log_weights = auxiliary
     physical = valid.clone()

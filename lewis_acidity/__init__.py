@@ -1,3 +1,3 @@
-"""Reproducible FIA49k data preparation, models, and evaluation."""
+"""Fluoride ion affinity prediction with virtual fluoride probes."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

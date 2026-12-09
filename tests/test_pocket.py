@@ -6,6 +6,7 @@ from lewis_acidity.data import collate
 from lewis_acidity.model import build_model
 from lewis_acidity.pocket import candidate_directions, fluoride_direction_loss
 from lewis_acidity.pocket_targets import aligned_direction
+from lewis_acidity.predict import predict_files
 
 
 def test_center_alignment_recovers_fluoride_direction():
@@ -26,6 +27,26 @@ def test_pocket_has_finite_control_for_a_single_atom():
     loss = fluoride_direction_loss((directions, valid, logits.log_softmax(-1)),
                                    torch.tensor([[0., 0., 1., 1.]]))
     assert loss.item() == 0.
+
+
+def test_xyz_prediction_returns_a_physical_direction_when_available(tmp_path):
+    for dependency in ('torch_geometric', 'torch_cluster', 'rdkit'):
+        pytest.importorskip(dependency)
+    config = dict(kind='visnet', pocket='directional', readout='sum', hidden=16, layers=1, cutoff=5.)
+    model = build_model(config)
+    checkpoint = tmp_path / 'model.pt'
+    torch.save(dict(model=model.state_dict(), model_config=config, mean=0., scale=1.), checkpoint)
+    acid = tmp_path / 'acid.xyz'
+    acid.write_text('2\nacid\nB 0 0 0\nH 1 0 0\n')
+    atom = tmp_path / 'atom.xyz'
+    atom.write_text('1\natom\nB 0 0 0\n')
+
+    outputs = predict_files([checkpoint], [acid, atom], direction=True)
+    axes = ['fluoride_direction_x', 'fluoride_direction_y', 'fluoride_direction_z']
+    np.testing.assert_allclose(np.abs(outputs.loc[0, axes].to_numpy(dtype=float)), [1., 0., 0.])
+    assert outputs.loc[1, axes].isna().all()
+    plain = predict_files([checkpoint], [acid, atom])
+    np.testing.assert_allclose(outputs[plain.columns[1]], plain[plain.columns[1]])
 
 
 @pytest.mark.parametrize('kind', ['dimenet', 'visnet'])

@@ -22,7 +22,6 @@ SYMBOLS = ("X H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn F
 ATOMIC_NUMBER = {symbol: number for number, symbol in enumerate(SYMBOLS)}
 PUBLIC_FILES = {
     "FIA49k.csv.gz": (43289211, "76b9018afda2f8b9c776d1555f55180f"),
-    "FIA49k_predictions.csv.gz": (43289322, "7f0f55c3e876d34452abd7bbb0c0e657"),
     "FIA49k.zip": (43289292, "60e9ffd7280bdfd6baeb37d6a641f81b"),
 }
 

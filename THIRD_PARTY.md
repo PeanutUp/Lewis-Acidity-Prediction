@@ -1,16 +1,10 @@
-# Third-party code, data and typography
+# Third-party notices
 
-The fixed-coordinate EGNN comparison in `lewis_acidity/model.py` follows
-Satorras et al., https://github.com/vgsatorras/egnn. The DimeNet++ and ViSNet
-backbones use PyTorch Geometric 2.6.1 (MIT),
-https://github.com/pyg-team/pytorch_geometric/tree/2.6.1. The DimeNet++
-binding-response implementation adapts parts of the PyG forward pass.
-Its notice is retained in `lewis_acidity/PYG_LICENSE`.
+ViSNet and DimeNet++ use PyTorch Geometric 2.6.1. The DimeNet++ integration
+adapts parts of its forward pass. [PyTorch Geometric](https://github.com/pyg-team/pytorch_geometric/tree/2.6.1) · [MIT notice](lewis_acidity/PYG_LICENSE)
 
-FIA49k target, geometry and released prediction data are by Lukas M. Sigmund
-and collaborators, distributed under CC BY 4.0. Source DOIs:
-https://doi.org/10.6084/m9.figshare.24635136.v1,
-https://doi.org/10.6084/m9.figshare.24635157.v1,
-https://doi.org/10.6084/m9.figshare.24635187.v1.
-Use the attribution and scientific citation in the manuscript when reusing them.
-Bulk files are downloaded with checksum verification, rather than copied into Git.
+The fixed-coordinate EGNN implementation follows Satorras et al.
+[EGNN reference implementation](https://github.com/vgsatorras/egnn)
+
+The FIA49k affinities and geometries are by Lukas M. Sigmund and collaborators
+and are distributed under CC BY 4.0. [Dataset paper](https://doi.org/10.1002/anie.202401084) · [Affinity data](https://doi.org/10.6084/m9.figshare.24635136.v1) · [Geometries](https://doi.org/10.6084/m9.figshare.24635157.v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

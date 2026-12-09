@@ -1,6 +1,6 @@
 """Strict, ID-aligned auditing of FIA prediction exports (stdlib only).
 
-Usage: python metric_audit.py a.csv b.csv --output comparison.json
+Usage: python -m lewis_acidity.metrics a.csv b.csv --output comparison.json
 Each CSV must have mol_id,y_true,y_pred; all quantities must be in kJ/mol.
 This tool does not repair labels, drop failures, or intersect incompatible tests.
 """
@@ -58,38 +58,12 @@ def compare(paths):
     return {str(path): metrics(rows) for path, rows in zip(paths, exports)}
 
 
-def implied_variance_interval(rmse, r2, rmse_digits=2, r2_digits=3):
-    """Bounds from last-digit rounding, assuming conventional pooled R-squared."""
-    dr, dq = 0.5*10**(-rmse_digits), 0.5*10**(-r2_digits)
-    if not 0 <= r2-dq < r2+dq < 1:
-        raise ValueError('This diagnostic requires a non-degenerate R2 below 1')
-    return ((rmse-dr)**2/(1-r2+dq), (rmse+dr)**2/(1-r2-dq))
-
-
-def original_table_audit():
-    records = []
-    for model, rmse, r2 in [('EGNN', 15.17, .966), ('DimeNet++', 15.99, .942)]:
-        lo, hi = implied_variance_interval(rmse, r2)
-        records.append(dict(model=model, rmse=rmse, r2=r2,
-                            implied_variance=rmse**2/(1-r2),
-                            rounding_interval=[lo, hi]))
-    return dict(source='Annotated original PDF, Table 2, page 8, Total row',
-                assumption='Unweighted pooled R2 = 1-SSE/SST; same observations and units',
-                identity='Var_population(y) = RMSE^2/(1-R2)', records=records,
-                rounding_intervals_overlap=max(x['rounding_interval'][0] for x in records)
-                    <= min(x['rounding_interval'][1] for x in records),
-                interpretation='Incompatible with the same test targets under the stated '
-                    'assumption. The PDF alone cannot identify the cause. Alternative '
-                    'definitions, fold averages, transcription, phase, filtering, or '
-                    'different test sets require checking prediction files.')
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('predictions', nargs='*', type=Path)
+    parser.add_argument('predictions', nargs='+', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    result = compare(args.predictions) if args.predictions else original_table_audit()
+    result = compare(args.predictions)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)+'\n')
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))

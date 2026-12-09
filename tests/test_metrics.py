@@ -2,7 +2,7 @@ import csv
 import tempfile
 import unittest
 from pathlib import Path
-from lewis_acidity.metrics import compare, original_table_audit
+from lewis_acidity.metrics import compare
 
 
 class AuditTests(unittest.TestCase):
@@ -47,9 +47,6 @@ class AuditTests(unittest.TestCase):
     def test_constant_target_has_undefined_r2(self):
         p = self.write('constant.csv', [('a', 1, 1), ('b', 1, 2)])
         self.assertIsNone(compare([p])[str(p)]['r2'])
-
-    def test_original_inconsistency_survives_rounding(self):
-        self.assertFalse(original_table_audit()['rounding_intervals_overlap'])
 
 
 if __name__ == '__main__':

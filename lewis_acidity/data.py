@@ -6,6 +6,11 @@ import torch
 from torch.utils.data import Dataset
 from .prepare import checksum
 
+META = ['ca_ox_number', 'ca_period', 'ca_group', 'ligand_count']
+QM = ['la-ca_loewdin_charge-PBEh3c', 'la-ca_mulliken_charge-PBEh3c',
+      'la-dipole-PBEh3c', 'la-global_electrophilicity-PBEh3c',
+      'la-homo_energy-PBEh3c', 'la-lumo_energy-PBEh3c']
+
 
 def content_fingerprint(path):
     """Hash array contents independently of ZIP compression and container headers."""
@@ -71,7 +76,7 @@ class Molecules(Dataset):
         self.feature_state = None
         if feature_mode != 'none':
             import pandas as pd
-            from .tabular import QM, META
+
             source = self.path.parent/'FIA49k.csv.gz'
             metadata = pd.read_csv(source, low_memory=False).set_index('Compound', verify_integrity=True).loc[self.ids]
             if not np.allclose(metadata['fia_gas-DSDBLYP'].to_numpy(), self.y, atol=1e-8, rtol=0):
