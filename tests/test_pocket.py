@@ -41,20 +41,19 @@ def test_xyz_prediction_returns_a_physical_direction_when_available(tmp_path):
     atom = tmp_path / 'atom.xyz'
     atom.write_text('1\natom\nB 0 0 0\n')
 
-    outputs = predict_files([checkpoint], [acid, atom], direction=True)
+    outputs = predict_files(checkpoint, [acid, atom], direction=True)
     axes = ['fluoride_direction_x', 'fluoride_direction_y', 'fluoride_direction_z']
     np.testing.assert_allclose(np.abs(outputs.loc[0, axes].to_numpy(dtype=float)), [1., 0., 0.])
     assert outputs.loc[1, axes].isna().all()
-    plain = predict_files([checkpoint], [acid, atom])
+    plain = predict_files(checkpoint, [acid, atom])
     np.testing.assert_allclose(outputs[plain.columns[1]], plain[plain.columns[1]])
 
 
-@pytest.mark.parametrize('kind', ['dimenet', 'visnet'])
-def test_virtual_fluoride_prediction_is_invariant_to_geometry_frame_and_order(kind):
-    for dependency in ('torch_geometric', 'torch_cluster', 'torch_sparse', 'rdkit'):
+def test_virtual_fluoride_prediction_is_invariant_to_geometry_frame_and_order():
+    for dependency in ('torch_geometric', 'torch_cluster', 'rdkit'):
         pytest.importorskip(dependency)
     torch.manual_seed(2)
-    config = dict(kind=kind, readout='sum', hidden=16, layers=1)
+    config = dict(kind='visnet', readout='sum', hidden=16, layers=1)
     reference = build_model(config).eval()
     pocket = build_model(dict(config, pocket='directional')).eval()
     pocket.network.load_state_dict(reference.network.state_dict())
@@ -63,8 +62,7 @@ def test_virtual_fluoride_prediction_is_invariant_to_geometry_frame_and_order(ki
                              [-1.2, -.3, .08], [2.1, .7, -.5]])
 
     def item(numbers, r, center):
-        return dict(z=numbers, r=r, center=center, y=0., index=0,
-                    edges=torch.empty((2, 0), dtype=torch.long))
+        return dict(z=numbers, r=r, center=center, y=0., index=0)
 
     raw = collate([item(z, position, 0)])
     torch.testing.assert_close(reference(raw), pocket(raw), atol=1e-6, rtol=1e-5)

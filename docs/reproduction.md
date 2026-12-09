@@ -19,9 +19,7 @@ fluoride adduct to its free acid with a donor-weighted proper rotation.
 ## Train
 
 ```bash
-fia-train --kind visnet --vector-norm --readout sum --hidden 96 --layers 5 \
-  --pocket directional --pose-targets .data/pocket-donor-poses.npz --pose-weight 0.025 \
-  --batch-size 64 --lr 0.0007 --ema-decay 0.995 --epochs 48 --seed 1 \
+fia-train --pose-targets .data/pocket-donor-poses.npz --seed 1 \
   --device cuda:0 --output runs/vector-norm-pose-s1
 ```
 
@@ -33,9 +31,12 @@ physical probes selects the coordination direction. Training combines standardiz
 FIA absolute error with cross-entropy against the aligned direction labels.
 Checkpoint selection uses validation FIA MAE.
 
-The affinity-only probe variant uses the same command with the pose options
-omitted. Use `--pocket isotropic` for isotropic features or `--pocket none` for
-standard ViSNet, also with the pose options omitted.
+Training defaults match the released model with 96 hidden channels, five
+layers, a 5 Å cutoff, batch size 64, learning rate 0.0007, EMA decay 0.995 and
+48 epochs. Direction supervision has weight 0.025.
+
+Omit `--pose-targets` to train on FIA alone. Set `--pocket isotropic` for the
+isotropic control or `--pocket none` for standard ViSNet.
 
 ## Evaluate
 

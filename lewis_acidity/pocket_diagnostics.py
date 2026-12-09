@@ -54,7 +54,7 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(4)
     model, checkpoint = load_checkpoint(args.checkpoint, args.device)
-    dataset = Molecules(args.data, cutoff=checkpoint['model_config']['cutoff'])
+    dataset = Molecules(args.data)
     matches_data = (dataset.sha256 == checkpoint['data_sha256']
                     or dataset.content_sha256 == checkpoint.get('data_content_sha256'))
     if checkpoint['model_config'].get('pocket') != 'directional' or not matches_data:
@@ -67,20 +67,13 @@ def main():
     loader = DataLoader(Subset(dataset, evaluation), batch_size=32, collate_fn=collate)
     matched = evaluate(model, loader, args.device, targets)
     matched['Compound'] = dataset.ids[matched['index'].to_numpy(dtype=int)]
-    metadata = pd.read_csv(args.data.parent/'FIA49k.csv.gz',
-                           usecols=['Compound', 'ca_class', 'denticity_class'])
-    matched = matched.merge(metadata, validate='one_to_one', on='Compound')
     args.output.mkdir(parents=True, exist_ok=True)
     matched.to_csv(args.output/f'{args.split}_directions.csv', index=False)
     rows = []
-    scopes = {'all': np.ones(len(matched), dtype=bool), 'P(III)': matched.ca_class.eq('P(III)'),
-              'tridentate': matched.denticity_class.eq('tri')}
-    for cohort, keep in scopes.items():
-        subset = matched.loc[keep]
-        for method in ['learned_deg', 'clearance_deg', 'nearest_deg']:
-            value = subset[method]
-            rows.append(dict(cohort=cohort, method=method, n=len(value), total_split=len(evaluation),
-                             median_angle_deg=value.median(), within_45_deg=value.le(45).mean()))
+    for method in ['learned_deg', 'clearance_deg', 'nearest_deg']:
+        angles = matched[method]
+        rows.append(dict(method=method, n=len(angles), total_split=len(evaluation),
+                         median_angle_deg=angles.median(), within_45_deg=angles.le(45).mean()))
     summary = pd.DataFrame(rows)
     summary.to_csv(args.output/f'{args.split}_direction_summary.csv', index=False)
     print(summary.to_string(index=False))

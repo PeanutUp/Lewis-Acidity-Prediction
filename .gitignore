@@ -8,23 +8,7 @@ build/
 dist/
 *.egg-info/
 
-.data/
+/.data/
 /outputs/
 /runs/
-/work/
-/legacy/
-/artifacts/
-/reports/
-/checkpoints/*.gz
 *.partial
-
-/manuscript/
-/scripts/article_content.py
-/scripts/build_manuscripts.py
-/scripts/compile_manuscripts.sh
-/scripts/latex_manuscripts.py
-/scripts/package_latex.py
-/scripts/plot_chemistry.py
-/scripts/plot_direction_manuscript.py
-/scripts/plot_results.py
-/scripts/verify_manuscripts.py

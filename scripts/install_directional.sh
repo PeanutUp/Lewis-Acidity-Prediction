@@ -12,6 +12,5 @@ if torch.version.hip is not None:
 print(f"{version}+{platform}")
 PY
 )
-python -m pip install torch-geometric==2.6.1
-python -m pip install --only-binary=:all: torch-cluster torch-scatter torch-sparse \
+python -m pip install --only-binary=:all: torch-cluster \
   -f "https://data.pyg.org/whl/torch-${wheel_tag}.html"

@@ -1,8 +1,4 @@
-"""Prepare ID-aligned, unbound-acid geometries from versioned FIA49k files.
-
-The original converters mixed geometry fallbacks, discarded molecule IDs, or
-silently mapped unrecognized elements to zero. This path fails on those cases.
-"""
+"""Prepare the PBEh-3c free-acid geometries and FIA targets from FIA49k."""
 from __future__ import annotations
 
 import argparse
@@ -71,9 +67,8 @@ def parse_xyz(text: str):
     return numbers, positions
 
 
-def prepare(data_dir: Path, geometry: str = "la-PBEh3c"):
-    if geometry not in {"la-PBEh3c", "la-GFN2xTB"}:
-        raise ValueError("Training input must be an explicitly selected unbound-acid geometry")
+def prepare(data_dir: Path):
+    geometry = "la-PBEh3c"
     for name in PUBLIC_FILES:
         download(data_dir / name)
     metadata = pd.read_csv(data_dir / "FIA49k.csv.gz", low_memory=False)
@@ -93,7 +88,7 @@ def prepare(data_dir: Path, geometry: str = "la-PBEh3c"):
                 if mol_id in coordinates:
                     raise ValueError(f"Duplicate structure: {mol_id}")
                 if geometry not in entry:
-                    raise ValueError(f"Missing {geometry} for {mol_id}; no geometry fallback is used")
+                    raise ValueError(f"Missing {geometry} for {mol_id}")
                 z, r = parse_xyz(entry[geometry])
                 center_z = ATOMIC_NUMBER[metadata.loc[mol_id, "ca"]]
                 # The public XYZ convention places the accepting center first.
@@ -133,9 +128,8 @@ def prepare(data_dir: Path, geometry: str = "la-PBEh3c"):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data-dir", type=Path, default=Path(".data"))
-    p.add_argument("--geometry", choices=["la-PBEh3c", "la-GFN2xTB"], default="la-PBEh3c")
     args = p.parse_args()
-    prepare(args.data_dir, args.geometry)
+    prepare(args.data_dir)
 
 
 if __name__ == "__main__":
